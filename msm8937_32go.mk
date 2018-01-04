@@ -9,7 +9,7 @@ ifeq ($(TARGET_USES_AOSP),true)
 TARGET_DISABLE_DASH := true
 endif
 
-DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8937_32go/overlay
+DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8937_32go/overlay-go
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
 ENABLE_VENDOR_IMAGE := true
@@ -57,11 +57,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.vidc.disable.split.mode=1
 
 PRODUCT_PROPERTY_OVERRIDES += \
-       dalvik.vm.heapminfree=6m \
-       dalvik.vm.heapstartsize=14m \
-$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
-$(call inherit-product, device/qcom/common/common.mk)
+    dalvik.vm.heapminfree=6m \
+    dalvik.vm.heapstartsize=8m \
+    dalvik.vm.heaptargetutilization=0.75 \
+    dalvik.vm.heapmaxfree=8m \
 
+$(call inherit-product, device/qcom/common/common.mk)
 PRODUCT_NAME := msm8937_32go
 PRODUCT_DEVICE := msm8937_32go
 
@@ -172,7 +173,6 @@ PRODUCT_BOOT_JARS += telephony-ext
 # Defined the locales
 PRODUCT_LOCALES := en_US
 
-
 # When can normal compile this module,  need module owner enable below commands
 # Add the overlay path
 #PRODUCT_PACKAGE_OVERLAYS := $(QCPATH)/qrdplus/Extension/res \
@@ -215,7 +215,10 @@ PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-impl
 # Enable binderized camera HAL
 PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service
 
-PRODUCT_SUPPORTS_VERITY := true
+user_variant := $(filter user userdebug,$(TARGET_BUILD_VARIANT))
+ifneq (,$(user_variant))
+    PRODUCT_SUPPORTS_VERITY := true
+endif
 PRODUCT_SYSTEM_VERITY_PARTITION := /dev/block/bootdevice/by-name/system
 ifeq ($(ENABLE_VENDOR_IMAGE), true)
 PRODUCT_VENDOR_VERITY_PARTITION := /dev/block/bootdevice/by-name/vendor
@@ -263,6 +266,8 @@ PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-impl \
 endif
 
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/system/vendor/lib/libril-qc-qmi-1.so
+
+PRODUCT_PROPERTY_OVERRIDES += persist.radio.multisim.config=ssss
 
 ifeq ($(ENABLE_AB),true)
 #A/B related packages
