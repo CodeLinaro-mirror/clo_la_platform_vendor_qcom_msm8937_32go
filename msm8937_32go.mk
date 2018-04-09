@@ -10,7 +10,7 @@ ifeq ($(TARGET_USES_AOSP),true)
 TARGET_DISABLE_DASH := true
 endif
 
-DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8937_32go/overlay-go
+#DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8937_32go/overlay-go
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
 ENABLE_VENDOR_IMAGE := true
@@ -217,7 +217,7 @@ PRODUCT_COPY_FILES += \
      device/qcom/msm8937_32go/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
 
 # Vibrator
-PRODUCT_PACKAGES += \
+#PRODUCT_PACKAGES += \
     android.hardware.vibrator@1.0-impl \
     android.hardware.vibrator@1.0-service
 
@@ -309,3 +309,7 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 # Add soft home, back and multitask keys
 PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=1
 SPF_DISABLE_MODULE := true
+
+PRODUCT_PACKAGES += \
+    android.hardware.usb@1.0-service
+
