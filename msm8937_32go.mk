@@ -1,6 +1,6 @@
 ALLOW_MISSING_DEPENDENCIES=true
 TARGET_USES_AOSP := true
-TARGET_USES_AOSP_FOR_AUDIO := true
+TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 
 #Go variant flag
@@ -204,9 +204,8 @@ PRODUCT_COPY_FILES += \
      device/qcom/msm8937_32go/powerhint.xml:system/etc/powerhint.xml
 
 #Healthd packages
-PRODUCT_PACKAGES += android.hardware.health@1.0-impl \
-                   android.hardware.health@1.0-convert \
-                   android.hardware.health@1.0-service \
+PRODUCT_PACKAGES += android.hardware.health@2.0-impl \
+                   android.hardware.health@2.0-service \
                    libhealthd.msm
 
 PRODUCT_FULL_TREBLE_OVERRIDE := true
