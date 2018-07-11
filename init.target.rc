@@ -48,9 +48,15 @@ on fs
     restorecon_recursive /mnt/vendor/persist
 
     write /proc/sys/vm/swappiness 100
+
     #write /sys/kernel/boot_adsp/boot 1
     wait /dev/block/bootdevice/by-name/oem
     mount ext4 /dev/block/bootdevice/by-name/oem /oem ro nosuid nodev barrier=1
+
+on post-fs
+    start vendor.qseecomd
+    exec - system system -- /vendor/bin/init.qti.qseecomd.sh
+    write /dev/ipa 1
 
 on post-fs-data
     mkdir /data/tombstones 0771 system system
@@ -170,6 +176,15 @@ on boot
     chown cameraserver cameraserver /dev/cpuset/camera-daemon/tasks
     chmod 0660 /dev/cpuset/camera-daemon/tasks
 
+# access permission for wlan
+    chown system system /mnt/vendor/persist/WCNSS_qcom_wlan_nv.bin
+
+#USB controller configuration
+    setprop vendor.usb.rndis.func.name "rndis"
+    setprop vendor.usb.rmnet.func.name "rmnet_bam"
+    setprop vendor.usb.rmnet.inst.name "rmnet_bam_dmux"
+    setprop vendor.usb.dpl.inst.name "dpl_bam_dmux"
+
 service ppd /system/vendor/bin/mm-pp-dpps
     class late_start
     disabled
@@ -218,7 +233,7 @@ service imsstarter /vendor/bin/init.qti.ims.sh
 on property:vold.decrypt=trigger_restart_framework
     start imsstarter
 
-# imsqmidaemon starts with root and UID will be downgraded to SYSTEM
+## imsdatadaemon starts with root and UID will be downgraded to SYSTEM.
 service vendor.imsqmidaemon /system/vendor/bin/imsqmidaemon
     class main
     user system
@@ -229,7 +244,7 @@ service vendor.imsqmidaemon /system/vendor/bin/imsqmidaemon
 on property:vendor.service.qti.ims.enabled=1
     start vendor.imsqmidaemon
 
-# imsdatadaemon starts with root and UID will be downgraded to SYSTEM
+# imsdatadaemon starts with root and UID will be downgraded to SYSTEM.
 service vendor.imsdatadaemon /system/vendor/bin/imsdatadaemon
     class main
     user system
@@ -249,12 +264,10 @@ service vendor.ims_rtp_daemon /system/vendor/bin/ims_rtp_daemon
 service vendor.imsrcsservice /system/vendor/bin/imsrcsd
    class main
    user system
-   group radio diag inet log
-   disabled
+   group radio diag inet log wakelock
 
 on property:vendor.ims.DATA_DAEMON_STATUS=1
     start vendor.ims_rtp_daemon
-    start vendor.imsrcsservice
 
 service hbtp /system/vendor/bin/hbtp_daemon
     class main
