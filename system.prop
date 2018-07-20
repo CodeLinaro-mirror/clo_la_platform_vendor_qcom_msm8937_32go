@@ -33,6 +33,12 @@ debug.enable.sglscale=1
 sdm.debug.disable_skip_validate=1
 debug.sf.recomputecrop=0
 
+#Property to enable display default color mode
+vendor.display.enable_default_color_mode=1
+
+# Display Properties as per treble compliance
+vendor.display.disable_skip_validate=1
+
 #ro.hdmi.enable=true
 #tunnel.decode=true
 
@@ -62,12 +68,16 @@ persist.mm.sta.enable=0
 #
 # system props for the data modules
 #
-ro.use_data_netmgrd=true
+ro.vendor.use_data_netmgrd=true
 persist.data.netmgrd.qos.enable=true
-persist.data.mode=concurrent
+persist.vendor.data.mode=concurrent
 
 #system props for time-services
 persist.timed.enable=true
+
+#system prop for Bluetooth SOC type
+ro.bluetooth.library_name=libbluetooth_qti.so
+persist.vendor.btstack.enable.splita2dp=false
 
 #
 # system prop for opengles version
