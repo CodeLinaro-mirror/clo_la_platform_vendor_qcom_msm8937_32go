@@ -78,7 +78,8 @@ PRODUCT_COPY_FILES += device/qcom/msm8937_32go/whitelistedapps.xml:system/etc/wh
                       device/qcom/msm8937_32go/gamedwhitelist.xml:system/etc/gamedwhitelist.xml
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.vidc.disable.split.mode=1
+    vendor.vidc.disable.split.mode=1 \
+    vendor.mediacodec.binder.size=2
 
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapminfree=6m \
@@ -379,3 +380,11 @@ ifeq ($(BOARD_AVB_ENABLE),false)
 # dm-verity definitions
   PRODUCT_SUPPORTS_VERITY := true
 endif
+
+# Enable DM file preopting to reduce first boot time
+PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
+PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
+
+# On P, classes*.dex of privileged apps are left uncompressed by default
+# For Go targets, compress them to save disk space.
+DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
