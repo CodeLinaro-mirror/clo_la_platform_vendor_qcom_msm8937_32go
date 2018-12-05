@@ -8,6 +8,7 @@ TARGET_USES_AOSP := false
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 
+TARGET_SYSTEM_PROP := device/qcom/msm8937_32go/system.prop
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
 
@@ -390,3 +391,10 @@ PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
 # On P, classes*.dex of privileged apps are left uncompressed by default
 # For Go targets, compress them to save disk space.
 DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
+
+# For bringup
+WLAN_BRINGUP_NEW_SP := true
+DISP_BRINGUP_NEW_SP := true
+CAM_BRINGUP_NEW_SP := true
+SEC_USERSPACE_BRINGUP_NEW_SP := true
+
