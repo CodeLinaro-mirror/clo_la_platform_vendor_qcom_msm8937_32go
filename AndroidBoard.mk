@@ -242,3 +242,10 @@ include device/qcom/common/generate_extra_images.mk
 ifeq ($(BUILD_TINY_ANDROID), true)
 include device/qcom/common/rootdir/Android.mk
 endif
+
+#----------------------------------------------------------------------
+# override default make with prebuilt make path (if any)
+#----------------------------------------------------------------------
+ifneq (, $(wildcard $(shell pwd)/prebuilts/build-tools/linux-x86/bin/make))
+    MAKE := $(shell pwd)/prebuilts/build-tools/linux-x86/bin/$(MAKE)
+endif
