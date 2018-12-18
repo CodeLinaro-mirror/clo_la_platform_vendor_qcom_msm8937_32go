@@ -299,3 +299,11 @@ endif
 # Enable this flag to avoid packing some fonts
 # on Go targets to save on system.img size
 EXCLUDE_SERIF_FONTS := true
+
+
+#################################################################################
+# This is the End of BoardConfig.mk file.
+# Now, Pickup other split Board.mk files:
+#################################################################################
+-include vendor/qcom/defs/board-defs/legacy/*.mk
+#################################################################################
