@@ -81,6 +81,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 $(call inherit-product, device/qcom/common/common.mk)
 
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.sdm.support_writeback=0
+
+
 PRODUCT_NAME := msm8937_32go
 PRODUCT_DEVICE := msm8937_32go
 
