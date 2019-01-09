@@ -74,10 +74,11 @@ PRODUCT_PACKAGES += hal-server
 
 PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapminfree=6m \
-       dalvik.vm.heapstartsize=14m \
+       dalvik.vm.heapstartsize=8m \
+       dalvik.vm.heaptargetutilization=0.75 \
+       dalvik.vm.heapmaxfree=8m \
        persist.cne.override.memlimit=1
 
-$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := msm8937_32go
