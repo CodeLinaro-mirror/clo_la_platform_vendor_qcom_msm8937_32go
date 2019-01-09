@@ -7,6 +7,9 @@ TARGET_USES_AOSP := true
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 
+#For targets which donot support vulkan
+TARGET_NOT_SUPPORT_VULKAN :=true
+
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
 
