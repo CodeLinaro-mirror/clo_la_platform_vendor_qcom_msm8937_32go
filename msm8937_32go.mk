@@ -160,7 +160,9 @@ PRODUCT_PACKAGES += \
     android.hardware.light@2.0-impl \
     android.hardware.light@2.0-service \
     android.hardware.configstore@1.0-service
-
+ifeq ($(TARGET_HAS_LOW_RAM),true)
+    TARGET_EXCLUDES_DISPLAY_PP := true
+endif #TARGET_HAS_LOW_RAM
 
 # Feature definition files for msm8937
 PRODUCT_PROPERTY_OVERRIDES += \
