@@ -1,5 +1,5 @@
 #
-# system.prop for msm8937_32go
+# system.prop for msm8937_32
 #
 
 #rild.libpath=/system/lib/libreference-ril.so
@@ -27,6 +27,7 @@ debug.sf.latch_unsignaled=1
 debug.egl.hw=1
 persist.hwc.mdpcomp.enable=true
 debug.mdpcomp.logs=0
+dalvik.vm.heapsize=36m
 dev.pm.dyn_samplingrate=1
 persist.demo.hdmirotationlock=false
 debug.enable.sglscale=1
@@ -79,6 +80,9 @@ persist.timed.enable=true
 
 # System property for cabl
 ro.qualcomm.cabl=2
+
+# Property to enable display default color mode
+vendor.display.enable_default_color_mode=1
 
 #
 # System props for telephony
@@ -160,7 +164,7 @@ ro.vendor.qti.am.reschedule_service=true
 ro.vendor.qti.config.zram=true
 
 # Create Swap disk, if below sys-prop enabled & also if device has lower (< 1 GB) RAM
-ro.vendor.qti.config.swap=false
+ro.vendor.qti.config.swap=true
 
 # set cutoff voltage to 3200mV
 ro.cutoff_voltage_mv=3200
@@ -172,7 +176,7 @@ ro.emmc_size=16GB
 camera.hal1.packagelist=com.skype.raider,com.google.android.talk
 
 #properties for limiting preview size in camera
-persist.vendor.camera.display.umax=1920x1080
+persist.vendor.camera.display.umax=2560x1440
 persist.vendor.camera.display.lmax=1280x720
 
 #set cutoff voltage to 3400mV
