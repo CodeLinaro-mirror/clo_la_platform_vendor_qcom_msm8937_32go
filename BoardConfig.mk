@@ -29,7 +29,7 @@ endif
 
 BOARD_USES_GENERIC_AUDIO := true
 
--include $(QCPATH)/common/msm8937_32/BoardConfigVendor.mk
+-include $(QCPATH)/common/msm8937_32go/BoardConfigVendor.mk
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 TARGET_KERNEL_APPEND_DTB := true
 #TODO: Fix-me: Setting TARGET_HAVE_HDMI_OUT to false
@@ -105,29 +105,29 @@ endif
 ifneq ($(wildcard kernel/msm-3.18),)
     ifeq ($(ENABLE_AB),true)
       ifeq ($(ENABLE_VENDOR_IMAGE), true)
-        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32/fstabs-3.18/recovery_AB_split_variant.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-3.18/recovery_AB_split_variant.fstab
       else
-        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32/fstabs-3.18/recovery_AB_non-split_variant.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-3.18/recovery_AB_non-split_variant.fstab
       endif
     else
       ifeq ($(ENABLE_VENDOR_IMAGE), true)
-        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32/fstabs-3.18/recovery_non-AB_split_variant.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-3.18/recovery_non-AB_split_variant.fstab
       else
-        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32/fstabs-3.18/recovery_non-AB_non-split_variant.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-3.18/recovery_non-AB_non-split_variant.fstab
       endif
     endif
 else ifneq ($(wildcard kernel/msm-4.9),)
     ifeq ($(ENABLE_AB),true)
       ifeq ($(ENABLE_VENDOR_IMAGE), true)
-        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32/fstabs-4.9/recovery_AB_split_variant.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-4.9/recovery_AB_split_variant.fstab
       else
-        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32/fstabs-4.9/recovery_AB_non-split_variant.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-4.9/recovery_AB_non-split_variant.fstab
       endif
     else
       ifeq ($(ENABLE_VENDOR_IMAGE), true)
-        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32/fstabs-4.9/recovery_non-AB_split_variant.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-4.9/recovery_non-AB_split_variant.fstab
       else
-        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32/fstabs-4.9/recovery_non-AB_non-split_variant.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-4.9/recovery_non-AB_non-split_variant.fstab
       endif
     endif
 else
@@ -195,9 +195,9 @@ else ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
      BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom androidboot.memcg=false user_debug=30 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlycon=msm_hsl_uart,0x78B0000
 endif
 
-BOARD_SECCOMP_POLICY := device/qcom/msm8937_32/seccomp
+BOARD_SECCOMP_POLICY := device/qcom/msm8937_32go/seccomp
 
-BOARD_EGL_CFG := device/qcom/msm8937_32/egl.cfg
+BOARD_EGL_CFG := device/qcom/msm8937_32go/egl.cfg
 
 
 # Enable suspend during charger mode
@@ -224,7 +224,7 @@ TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
 HAVE_SYNAPTICS_I2C_RMI4_FW_UPGRADE := true
 
 #add suffix variable to uniquely identify the board
-TARGET_BOARD_SUFFIX := _32
+TARGET_BOARD_SUFFIX := _32go
 
 #Use dlmalloc instead of jemalloc for mallocs
 #MALLOC_IMPL := dlmalloc
