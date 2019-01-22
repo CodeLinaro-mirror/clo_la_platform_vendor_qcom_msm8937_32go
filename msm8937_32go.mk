@@ -1,3 +1,8 @@
+BOARD_COMMON_DIR := device/qcom/common
+BOARD_SEPOLICY_8937_32go_DIR := device/qcom/sepolicy
+BOARD_OPENSOURCE_DIR := device/qcom/opensource
+BOARD_DLKM_DIR := device/qcom/common/dlkm
+
 # Enable AVB 2.0
 ifneq ($(wildcard kernel/msm-4.9),)
 BOARD_AVB_ENABLE := true
