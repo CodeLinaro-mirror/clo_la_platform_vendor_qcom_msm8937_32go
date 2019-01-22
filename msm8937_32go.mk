@@ -11,6 +11,8 @@ TARGET_USES_QCOM_BSP := false
 TARGET_NOT_SUPPORT_VULKAN :=true
 
 #Go variant flag
+# Flag to be used when applicable for both LW and LAW
+TARGET_SUPPORTS_WEARABLES := true
 TARGET_HAS_LOW_RAM := true
 
 ifeq ($(TARGET_USES_AOSP),true)
