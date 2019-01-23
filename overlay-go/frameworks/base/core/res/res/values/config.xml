@@ -53,6 +53,9 @@
    <!-- Enable ACS (auto channel selection) for Wifi hotspot (SAP) -->
    <bool translatable="false" name="config_wifi_softap_acs_supported">false</bool>
 
+   <!-- The small screens of watch devices makes multi-window support undesireable. -->
+   <bool name="config_supportsMultiWindow">false</bool>
+
    <!-- Enable 802.11ac for Wifi hotspot (SAP) -->
    <bool translatable="false" name="config_wifi_softap_ieee80211ac_supported">false</bool>
 
