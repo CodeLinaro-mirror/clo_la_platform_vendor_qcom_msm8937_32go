@@ -54,6 +54,8 @@
              6  UI_MODE_TYPE_WATCH
          Any other values will have surprising consequences. -->
    <integer name="config_defaultUiModeType">6</integer>
+   <!-- The small screens of watch devices makes multi-window support undesireable. -->
+   <bool name="config_supportsMultiWindow">false</bool>
    <!-- List of regexpressions describing the interface (if any) that represent tetherable
           Wifi interfaces.  If the device doesn't want to support tethering over Wifi this
           should be empty.  An example would be "softap.*" -->
