@@ -30,6 +30,9 @@
 <!-- These resources are around just to allow their values to be customized
      for different hardware and product builds. -->
 <resources>
+    <!-- Disable KeyguardService -->
+    <bool name="config_enableKeyguardService">false</bool>
+
     <!-- The default tiles to display in QuickSettings -->
     <string name="quick_settings_tiles_default" translatable="false">
         cell,saver,wifi,bt,airplane,flashlight,battery,dnd,rotation
