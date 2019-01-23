@@ -68,6 +68,7 @@
    <!-- Enable doze mode -->
    <string name="config_dozeComponent">com.qualcomm.qti.contextualmode/com.qualcomm.qti.contextualmode.ContextualModeDozeService</string>
    <bool name="config_dozeAfterScreenOff">false</bool>
+   <integer name="config_backPanicBehavior">1</integer>
    <!-- Screen brightness when dozing. -->
    <integer name="config_screenBrightnessDoze">17</integer>
    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
