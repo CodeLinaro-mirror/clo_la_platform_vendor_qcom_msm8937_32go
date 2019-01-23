@@ -87,7 +87,7 @@ persist.timed.enable=true
 ro.qualcomm.cabl=2
 
 # Property to enable display default color mode
-vendor.display.enable_default_color_mode=1
+vendor.display.enable_default_color_mode=0
 
 #
 # System props for telephony
