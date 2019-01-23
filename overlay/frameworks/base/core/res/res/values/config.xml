@@ -74,4 +74,7 @@
    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
    <bool name="config_dreamsSupported">false</bool>
+   <bool name="config_supportsMultiDisplay">false</bool>
+   <bool name="config_supportsSplitScreenMultiWindow">false</bool>
+   <bool name="config_enableUpdateableTimeZoneRules">false</bool>
 </resources>
