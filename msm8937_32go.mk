@@ -274,6 +274,10 @@ PRODUCT_PACKAGES += \
 # Sensor HAL conf file
 PRODUCT_COPY_FILES += \
      device/qcom/msm8937_32/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
+# Set hardware type to watch
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8937_32go/wearable_core_hardware.xml:system/etc/permissions/wearable_core_hardware.xml
+PRODUCT_CHARACTERISTICS := nosdcard,watch
 
 # Vibrator
 PRODUCT_PACKAGES += \
