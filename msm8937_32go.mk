@@ -92,6 +92,7 @@ $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_PROPERTY_OVERRIDES += \
     sys.use_fifo_ui=1 \
+	display.dyn.bw.support=0 \
     debug.sdm.support_writeback=0
 
 
