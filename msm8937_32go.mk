@@ -98,7 +98,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 PRODUCT_NAME := msm8937_32go
 PRODUCT_DEVICE := msm8937_32go
-
+PRODUCT_AAPT_CONFIG := mdpi
 #kernel modules install path
 KERNEL_MODULES_INSTALL := dlkm
 KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTALL)/lib/modules
