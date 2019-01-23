@@ -181,6 +181,22 @@ ro.emmc_size=16GB
 
 #DPI change for 8909 wearables
 ro.sf.lcd_density=160
+#Disable sensors
+ro.vendor.sdk.sensors.gestures=false
+ro.vendor.sensors.scrn_ortn=false
+ro.vendor.sensors.facing=false
+ro.vendor.sensors.tilt=false
+ro.vendor.sensors.tilt_detector=false
+ro.vendor.sensors.tap=false
+#Enable sensors
+ro.vendor.sensors.qheart=true
+ro.vendor.sensors.wrist_tilt=true
+
+#Enable WearQSTA
+ro.vendor.sensors.wearqstp=1
+
+#WearQSTA Wakelock by default disabled
+ro.vendor.sensors.wearqstp.lock=0
 # Reduce background apps limit to 16 on wearables
 ro.vendor.qti.sys.fw.bg_apps_limit=16
 # Disable memcg for lmk
