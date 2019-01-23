@@ -179,6 +179,10 @@ ro.emmc_size=16GB
 
 #DPI change for 8909 wearables
 ro.sf.lcd_density=160
+# Reduce background apps limit to 16 on wearables
+ro.vendor.qti.sys.fw.bg_apps_limit=16
+# Disable memcg for lmk
+ro.lmk.enable_memcg=false
 #force HAL1 for below packages
 camera.hal1.packagelist=com.skype.raider,com.google.android.talk
 
