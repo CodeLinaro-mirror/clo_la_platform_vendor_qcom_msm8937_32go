@@ -123,6 +123,8 @@ endif
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8937/msm8937.mk
 
+USE_CUSTOM_AUDIO_POLICY := 0
+
 #Android EGL implementation
 PRODUCT_PACKAGES += libGLES_android
 
