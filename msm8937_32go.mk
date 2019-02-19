@@ -35,6 +35,9 @@ ifeq ($(ENABLE_VENDOR_IMAGE), true)
 #TARGET_USES_QTIC := false
 endif
 
+MINIMAL_FONT_FOOTPRINT :=true
+SMALLER_FONT_FOOTPRINT :=true
+
 BOARD_HAVE_QCOM_FM := true
 # Default A/B configuration.
 ENABLE_AB ?= false
