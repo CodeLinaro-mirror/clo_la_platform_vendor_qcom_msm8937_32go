@@ -110,7 +110,7 @@ DEVICE_MANIFEST_FILE := device/qcom/msm8937_32go/manifest.xml
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/msm8937_32go/framework_manifest.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
-    device/qcom/common/vendor_framework_compatibility_matrix.xml
+    vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml
 
 ifneq ($(strip $(QCPATH)),)
 #    PRODUCT_BOOT_JARS += WfdCommon
@@ -122,6 +122,9 @@ endif
 
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8937/msm8937.mk
+
+USE_CUSTOM_AUDIO_POLICY := 0
+USE_LIB_PROCESS_GROUP := true
 
 #Android EGL implementation
 PRODUCT_PACKAGES += libGLES_android
@@ -354,6 +357,15 @@ PRODUCT_PACKAGES += update_engine \
                    android.hardware.boot@1.0-service
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
+
+PRODUCT_STATIC_BOOT_CONTROL_HAL := \
+  bootctrl.msm8937 \
+  librecovery_updater_msm \
+  libz \
+  libcutils
+
+PRODUCT_PACKAGES += \
+  update_engine_sideload
 endif
 
 TARGET_MOUNT_POINTS_SYMLINKS := false
