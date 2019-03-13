@@ -154,7 +154,7 @@ ro.hwui.text_large_cache_height=2048
 
 #Enable B service adj transition by default
 ro.vendor.qti.sys.fw.bservice_enable=true
-ro.vendor.qti.sys.fw.bservice_limit=5
+ro.vendor.qti.sys.fw.bservice_limit=4
 ro.vendor.qti.sys.fw.bservice_age=5000
 
 #Trim properties
@@ -197,8 +197,8 @@ ro.vendor.sensors.wearqstp=1
 
 #WearQSTA Wakelock by default disabled
 ro.vendor.sensors.wearqstp.lock=0
-# Reduce background apps limit to 16 on wearables
-ro.vendor.qti.sys.fw.bg_apps_limit=16
+# Reduce background apps limit to 6 on wearables
+ro.vendor.qti.sys.fw.bg_apps_limit=6
 # Disable memcg for lmk
 ro.lmk.enable_memcg=false
 #force HAL1 for below packages
