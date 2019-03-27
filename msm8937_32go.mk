@@ -379,3 +379,6 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 
 # Add soft home, back and multitask keys
 PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=1
+
+# To enable qcom-system-daemon
+PRODUCT_PROPERTY_OVERRIDES += persist.vendor.qcomsysd.enabled=1
