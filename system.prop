@@ -197,8 +197,8 @@ ro.vendor.sensors.wearqstp=1
 
 #WearQSTA Wakelock by default disabled
 ro.vendor.sensors.wearqstp.lock=0
-# Reduce background apps limit to 6 on wearables
-ro.vendor.qti.sys.fw.bg_apps_limit=6
+# Reduce background apps limit to 8 on wearables
+ro.vendor.qti.sys.fw.bg_apps_limit=8
 # Disable memcg for lmk
 ro.lmk.enable_memcg=false
 #force HAL1 for below packages
