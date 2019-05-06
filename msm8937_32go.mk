@@ -75,6 +75,7 @@ PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_codecs_performance_89
 # video seccomp policy files
 PRODUCT_COPY_FILES += \
     device/qcom/msm8937_32go/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
+    device/qcom/msm8937_32go/seccomp/mediaswcodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaswcodec.policy \
     device/qcom/msm8937_32go/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
 
 PRODUCT_PROPERTY_OVERRIDES += \
