@@ -75,6 +75,7 @@ PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_codecs_performance_89
 # video seccomp policy files
 PRODUCT_COPY_FILES += \
     device/qcom/msm8937_32go/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
+    device/qcom/msm8937_32go/seccomp/mediaswcodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaswcodec.policy \
     device/qcom/msm8937_32go/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
 
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -122,6 +123,8 @@ endif
 
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8937/msm8937.mk
+
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/msm8937/msm8937.mk
 
 USE_CUSTOM_AUDIO_POLICY := 0
 USE_LIB_PROCESS_GROUP := true
@@ -352,7 +355,6 @@ PRODUCT_PACKAGES += update_engine \
                    update_engine_client \
                    update_verifier \
                    bootctrl.msm8937 \
-                   brillo_update_payload \
                    android.hardware.boot@1.0-impl \
                    android.hardware.boot@1.0-service
 #Boot control HAL test app
@@ -406,6 +408,16 @@ WLAN_BRINGUP_NEW_SP := true
 DISP_BRINGUP_NEW_SP := true
 CAM_BRINGUP_NEW_SP := true
 SEC_USERSPACE_BRINGUP_NEW_SP := true
+
+# Enable telephpony ims feature
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
+
+# Include CAS lazy hal on Go target.
+# This would override the non-lazy CAS hal.
+ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
+    PRODUCT_PACKAGES += android.hardware.cas@1.1-service-lazy
+endif
 
 ###################################################################################
 # This is the End of target.mk file.
