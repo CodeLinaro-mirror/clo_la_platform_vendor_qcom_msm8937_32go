@@ -75,6 +75,7 @@ PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_codecs_performance_89
 # video seccomp policy files
 PRODUCT_COPY_FILES += \
     device/qcom/msm8937_32go/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
+    device/qcom/msm8937_32go/seccomp/mediaswcodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaswcodec.policy \
     device/qcom/msm8937_32go/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
 
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -149,7 +150,7 @@ PRODUCT_PACKAGES += \
     android.hardware.memtrack@1.0-impl \
     android.hardware.memtrack@1.0-service \
     android.hardware.light@2.0-impl \
-    android.hardware.light@2.0-service \
+    android.hardware.light@2.0-service-lazy \
     android.hardware.configstore@1.0-service
 
 
@@ -407,6 +408,16 @@ WLAN_BRINGUP_NEW_SP := true
 DISP_BRINGUP_NEW_SP := true
 CAM_BRINGUP_NEW_SP := true
 SEC_USERSPACE_BRINGUP_NEW_SP := true
+
+# Enable telephpony ims feature
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
+
+# Include CAS lazy hal on Go target.
+# This would override the non-lazy CAS hal.
+ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
+    PRODUCT_PACKAGES += android.hardware.cas@1.1-service-lazy
+endif
 
 ###################################################################################
 # This is the End of target.mk file.
