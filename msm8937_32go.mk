@@ -285,9 +285,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_CHARACTERISTICS := nosdcard,watch
 
 # Vibrator
+#PRODUCT_PACKAGES += \
+#    android.hardware.vibrator@1.0-impl \
+#    android.hardware.vibrator@1.0-service
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator@1.0-impl \
-    android.hardware.vibrator@1.0-service
+    android.hardware.vibrator@1.2-impl \
+    vendor.qti.hardware.vibrator@1.2-service
 
 # Power
 PRODUCT_PACKAGES += \
