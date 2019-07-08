@@ -45,7 +45,6 @@ endif
 ### Dynamic partition Handling
 
 BUILD_BROKEN_ANDROIDMK_EXPORTS :=true
-BUILD_BROKEN_DUP_COPY_HEADERS :=true
 BUILD_BROKEN_DUP_RULES :=true
 BUILD_BROKEN_PHONY_TARGETS :=true
 # TODO(b/124534788): Temporarily allow eng and debug LOCAL_MODULE_TAGS
