@@ -104,7 +104,7 @@ persist.fuse_sdcard=true
 
 #
 # preview auto-restart for non-zsl capture
-persist.camera.feature.restart=1
+persist.vendor.camera.feature.restart=1
 #System property for FM transmitter
 #
 ro.fm.transmitter=false
