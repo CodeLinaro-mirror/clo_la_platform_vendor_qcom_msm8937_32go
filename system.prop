@@ -41,7 +41,6 @@ debug.sf.recomputecrop=0
 #ro.hdmi.enable=true
 #tunnel.decode=true
 
-ro.sf.disable_triple_buffer=0
 #
 # system props for the cne module
 #
