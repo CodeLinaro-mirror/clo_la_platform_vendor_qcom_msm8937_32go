@@ -77,4 +77,11 @@
    <bool name="config_supportsMultiDisplay">false</bool>
    <bool name="config_supportsSplitScreenMultiWindow">false</bool>
    <bool name="config_enableUpdateableTimeZoneRules">false</bool>
+   <bool name="config_enableWifiDisplay">false</bool>
+   <!-- Disable recents feature -->
+   <bool name="config_hasRecents">false</bool>
+   <!--  Maximum number of supported users -->
+   <integer name="config_multiuserMaximumUsers">1</integer>
+   <!--  Whether Multiuser UI should be shown -->
+   <bool name="config_enableMultiUserUI">false</bool>
 </resources>

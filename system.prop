@@ -113,7 +113,7 @@ ro.fm.transmitter=false
 ro.config.max_starting_bg=8
 
 #property to enable user to access Google WFD settings
-persist.debug.wfd.enable=1
+persist.debug.wfd.enable=0
 #propery to enable VDS WFD solution
 persist.hwc.enable_vds=1
 
@@ -216,3 +216,7 @@ config.disable_rtt=true
 config.disable_consumerir=true
 config.disable_vrmanager=true
 config.disable_mediaproj=true
+
+config.disable_mediarouter=true
+config.disable_webview=true
+config.disable_clockwork=true
