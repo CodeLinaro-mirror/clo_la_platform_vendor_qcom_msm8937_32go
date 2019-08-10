@@ -217,5 +217,5 @@ config.disable_vrmanager=true
 config.disable_mediaproj=true
 
 config.disable_mediarouter=true
-config.disable_webview=true
+config.disable_webview=false
 config.disable_clockwork=true
