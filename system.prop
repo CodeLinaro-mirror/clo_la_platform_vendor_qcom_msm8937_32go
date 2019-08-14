@@ -41,7 +41,6 @@ debug.sf.recomputecrop=0
 #ro.hdmi.enable=true
 #tunnel.decode=true
 
-ro.sf.disable_triple_buffer=0
 #
 # system props for the cne module
 #
@@ -104,7 +103,7 @@ persist.fuse_sdcard=true
 
 #
 # preview auto-restart for non-zsl capture
-persist.camera.feature.restart=1
+persist.vendor.camera.feature.restart=1
 #System property for FM transmitter
 #
 ro.fm.transmitter=false
@@ -113,7 +112,7 @@ ro.fm.transmitter=false
 ro.config.max_starting_bg=8
 
 #property to enable user to access Google WFD settings
-persist.debug.wfd.enable=1
+persist.debug.wfd.enable=0
 #propery to enable VDS WFD solution
 persist.hwc.enable_vds=1
 
@@ -216,3 +215,7 @@ config.disable_rtt=true
 config.disable_consumerir=true
 config.disable_vrmanager=true
 config.disable_mediaproj=true
+
+config.disable_mediarouter=true
+config.disable_webview=false
+config.disable_clockwork=true
