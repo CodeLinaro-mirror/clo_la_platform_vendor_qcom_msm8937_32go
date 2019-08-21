@@ -9,6 +9,8 @@ BOARD_DYNAMIC_PARTITION_ENABLE ?= false
 ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_PACKAGES += fastbootd
+# Add default implementation of fastboot HAL.
+PRODUCT_PACKAGES += android.hardware.fastboot@1.0-impl-mock
 ifeq ($(ENABLE_AB), true)
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstabs-4.9/fstab_AB_dynamic_partition_variant.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
 else
@@ -21,12 +23,15 @@ ifneq ($(wildcard kernel/msm-4.9),)
 BOARD_AVB_ENABLE := true
 
 ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
+# Enable product partition
+PRODUCT_BUILD_PRODUCT_IMAGE := true
 # enable vbmeta_system
-BOARD_AVB_VBMETA_SYSTEM := system
+BOARD_AVB_VBMETA_SYSTEM := system product
 BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
 BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
+$(call inherit-product, build/make/target/product/gsi_keys.mk)
 endif
 endif
 
@@ -92,6 +97,11 @@ PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_profiles_8937.xml:sys
                       device/qcom/msm8937_32go/media/media_codecs_8956.xml::$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_8956.xml \
                       device/qcom/msm8937_32go/media/media_codecs_performance_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
                       device/qcom/msm8937_32go/media/media_codecs_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor_audio.xml
+
+# Vendor property overrides
+  #Rank OMX SW codecs lower than OMX HW codecs
+  PRODUCT_PROPERTY_OVERRIDES += debug.stagefright.omx_default_rank.sw-audio=1
+  PRODUCT_PROPERTY_OVERRIDES += debug.stagefright.omx_default_rank=0
 endif
 
 PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_profiles_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml
@@ -151,7 +161,6 @@ endif
 
 -include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/msm8937/msm8937.mk
 
-USE_CUSTOM_AUDIO_POLICY := 0
 USE_LIB_PROCESS_GROUP := true
 
 #Android EGL implementation
