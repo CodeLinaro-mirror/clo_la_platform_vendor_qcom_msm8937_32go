@@ -104,6 +104,9 @@ PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_profiles_8937.xml:sys
   PRODUCT_PROPERTY_OVERRIDES += debug.stagefright.omx_default_rank=0
 endif
 
+# privapp-permissions whitelisting
+  PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
+
 PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_profiles_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml
 PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_codecs_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
 PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_codecs_performance_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml
