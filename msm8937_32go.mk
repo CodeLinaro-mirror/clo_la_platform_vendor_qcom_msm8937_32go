@@ -291,6 +291,8 @@ PRODUCT_CHARACTERISTICS := nosdcard,watch
 PRODUCT_PACKAGES += \
     android.hardware.vibrator@1.2-impl \
     vendor.qti.hardware.vibrator@1.2-service
+# FM
+PRODUCT_PACKAGES += vendor.qti.hardware.fm@1.0_vendor
 
 # Power
 PRODUCT_PACKAGES += \
