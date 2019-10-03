@@ -123,6 +123,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heaptargetutilization=0.75 \
     dalvik.vm.heapmaxfree=8m \
 
+
+# Override heap growth limit and heapsize based on display density on device
+PRODUCT_PROPERTY_OVERRIDES += \
+    dalvik.vm.heapgrowthlimit=128m \
+    dalvik.vm.heapsize=256m
+
 $(call inherit-product, device/qcom/common/common.mk)
 PRODUCT_NAME := msm8937_32go
 PRODUCT_DEVICE := msm8937_32go
