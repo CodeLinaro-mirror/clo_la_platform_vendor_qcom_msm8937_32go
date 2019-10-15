@@ -36,7 +36,10 @@
    The default is false. -->
    <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>
 
-   <!-- Should the device show AM/PM in unlock screen -->
+  <!-- Enable .1x scale snapshots. -->
+  <bool name="config_lowRamTaskSnapshotsAndRecents">true</bool>
+
+  <!-- Should the device show AM/PM in unlock screen -->
   <!-- <bool name="config_show_ampm_in_unlock_screen">true</bool> -->
 
    <!-- List of regexpressions describing the interface (if any) that represent tetherable
