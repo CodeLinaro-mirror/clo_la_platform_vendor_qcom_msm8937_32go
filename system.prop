@@ -216,6 +216,6 @@ config.disable_consumerir=true
 config.disable_vrmanager=true
 config.disable_mediaproj=true
 
-config.disable_mediarouter=true
+config.disable_mediarouter=false
 config.disable_webview=false
 config.disable_clockwork=true
