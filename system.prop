@@ -178,3 +178,9 @@ ro.cutoff_voltage_mv=3400
 
 #enable lazy hal for BT
 ro.vendor.bt.enablelazyhal=true
+
+#Expose aux camera for below packages
+vendor.camera.aux.packagelist=org.codeaurora.snapcam
+#Whitelisting the below packages
+persist.vendor.camera.privapp.list=org.codeaurora.snapcam
+persist.camera.privapp.list=org.codeaurora.snapcam
