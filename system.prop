@@ -219,3 +219,6 @@ config.disable_mediaproj=true
 config.disable_mediarouter=true
 config.disable_webview=false
 config.disable_clockwork=true
+
+def_diag_on=true
+def_nfc_on=true
