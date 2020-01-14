@@ -155,8 +155,7 @@ DEVICE_MANIFEST_FILE := device/qcom/msm8937_32go/manifest.xml
 
 ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
     DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_2.xml
-endif
-ifeq ($(TARGET_KERNEL_VERSION), 4.9)
+else ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
     ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
         DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_4.xml
     else
