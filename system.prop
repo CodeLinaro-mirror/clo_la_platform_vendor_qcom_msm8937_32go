@@ -222,3 +222,6 @@ config.disable_clockwork=true
 
 def_diag_on=true
 def_nfc_on=true
+nfc_started=false
+diag_started=false
+nfc_hal_started=false
