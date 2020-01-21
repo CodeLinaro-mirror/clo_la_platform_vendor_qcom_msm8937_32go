@@ -152,6 +152,17 @@ KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTAL
                      com.qti.dpmframework
 
 DEVICE_MANIFEST_FILE := device/qcom/msm8937_32go/manifest.xml
+
+ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
+    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_2.xml
+else ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
+    ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
+        DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_4.xml
+    else
+        DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_3.xml
+    endif
+endif
+
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/msm8937_32go/framework_manifest.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
@@ -460,6 +471,10 @@ PRODUCT_COPY_FILES += \
 # This would override the non-lazy CAS hal.
 ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
     PRODUCT_PACKAGES += android.hardware.cas@1.1-service-lazy
+endif
+
+ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
+    $(call inherit-product, build/make/target/product/product_launched_with_o_mr1.mk)
 endif
 
 ###################################################################################
