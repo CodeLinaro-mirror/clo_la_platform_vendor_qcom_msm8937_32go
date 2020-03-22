@@ -203,7 +203,7 @@ persist.vendor.camera.display.lmax=1280x720
 ro.cutoff_voltage_mv=3400
 
 #Enable userspace LMK
-ro.lmk.enable_userspace_lmk=true
+ro.lmk.enable_userspace_lmk=false
 
 # ro.location properties below are used in conjunction
 # with NLP_MODE setting in /vendor/etc/izat.conf
