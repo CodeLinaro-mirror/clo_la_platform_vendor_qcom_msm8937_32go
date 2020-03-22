@@ -59,4 +59,6 @@
    <integer name="config_screenBrightnessDoze">17</integer>
    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
 
+   <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+   <bool name="config_dreamsSupported">false</bool>
 </resources>
