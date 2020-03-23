@@ -42,6 +42,7 @@ TARGET_USES_QCOM_BSP := false
 TARGET_SYSTEM_PROP := device/qcom/msm8937_32go/system.prop
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
+WLAN_TARGET_HAS_LOW_RAM := true
 
 #For targets which donot support vulkan
 TARGET_NOT_SUPPORT_VULKAN :=true
@@ -74,6 +75,12 @@ ifneq ($(wildcard kernel/msm-3.18),)
 else ifneq ($(wildcard kernel/msm-4.9),)
     TARGET_KERNEL_VERSION := 4.9
     $(warning "Build with 4.9 kernel")
+
+    #Enable llvm support for kernel
+    KERNEL_LLVM_SUPPORT := true
+
+    #Enable sd-llvm suppport for kernel
+    KERNEL_SD_LLVM_SUPPORT := true
 else
     $(warning "Unknown kernel")
 endif
