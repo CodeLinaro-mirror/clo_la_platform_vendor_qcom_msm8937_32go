@@ -71,4 +71,8 @@
              6  UI_MODE_TYPE_WATCH
          Any other values will have surprising consequences. -->
    <integer name="config_defaultUiModeType">6</integer>
+
+   <!-- The small screens of watch devices makes multi-window support undesireable. -->
+   <bool name="config_supportsMultiWindow">false</bool>
+
 </resources>
