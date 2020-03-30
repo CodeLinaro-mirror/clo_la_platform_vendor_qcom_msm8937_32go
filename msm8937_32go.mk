@@ -320,10 +320,6 @@ else
 endif
 
 PRODUCT_PACKAGES += \
-    vendor.display.color@1.0-service \
-    vendor.display.color@1.0-impl
-
-PRODUCT_PACKAGES += \
     libandroid_net \
     libandroid_net_32
 
