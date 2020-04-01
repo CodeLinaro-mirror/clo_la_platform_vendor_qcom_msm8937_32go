@@ -61,4 +61,6 @@
    <!-- Enable 802.11ac for Wifi hotspot (SAP) -->
    <bool translatable="false" name="config_wifi_softap_ieee80211ac_supported">false</bool>
 
+   <bool name="config_showNavigationBar">false</bool>
+
 </resources>
