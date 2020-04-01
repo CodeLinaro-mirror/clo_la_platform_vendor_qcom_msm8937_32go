@@ -84,6 +84,11 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8937_32go/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
     device/qcom/msm8937_32go/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
 
+# Set hardware type to watch
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8937_32go/wearable_core_hardware.xml:system/etc/permissions/wearable_core_hardware.xml
+PRODUCT_CHARACTERISTICS := nosdcard,watch
+
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.vidc.disable.split.mode=1 \
     vendor.mediacodec.binder.size=4
