@@ -225,3 +225,5 @@ ro.lmk.enable_userspace_lmk=false
 # network location provider is not functional
 ro.location.osnlp.package=com.google.android.gms
 ro.location.osnlp.region.package=
+# Add soft home, back and multitask keys
+qemu.hw.mainkeys=1
