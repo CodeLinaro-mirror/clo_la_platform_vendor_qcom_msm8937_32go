@@ -30,16 +30,16 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 <resources>
     <style name="Theme.Material.Light.Dialog.NoActionBar">
-        <item name="android:windowSwipeToDismiss">true</item>
+        <item name="android:windowSwipeToDismiss">false</item>
     </style>
     <style name="Theme.Material.NoActionBar">
-        <item name="android:windowSwipeToDismiss">true</item>
+        <item name="android:windowSwipeToDismiss">false</item>
     </style>
     <style name="Theme.Material.Light.NoActionBar">
-        <item name="android:windowSwipeToDismiss">true</item>
+        <item name="android:windowSwipeToDismiss">false</item>
     </style>
     <style name="Theme.Material.Light">
-        <item name="android:windowSwipeToDismiss">true</item>
+        <item name="android:windowSwipeToDismiss">false</item>
         <item name="windowActionBar">false</item>
     </style>
 </resources>
