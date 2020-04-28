@@ -42,6 +42,7 @@ TARGET_USES_QCOM_BSP := false
 TARGET_SYSTEM_PROP := device/qcom/msm8937_32go/system.prop
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
+WLAN_TARGET_HAS_LOW_RAM := true
 
 #For targets which donot support vulkan
 TARGET_NOT_SUPPORT_VULKAN :=true
