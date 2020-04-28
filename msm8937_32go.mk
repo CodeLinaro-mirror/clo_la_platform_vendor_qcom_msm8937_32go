@@ -402,12 +402,6 @@ PRODUCT_PACKAGES += update_engine \
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
 
-PRODUCT_STATIC_BOOT_CONTROL_HAL := \
-  bootctrl.msm8937 \
-  librecovery_updater_msm \
-  libz \
-  libcutils
-
 PRODUCT_PACKAGES += \
   update_engine_sideload
 endif
@@ -454,12 +448,6 @@ SEC_USERSPACE_BRINGUP_NEW_SP := true
 # Enable telephpony ims feature
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
-
-# Include CAS lazy hal on Go target.
-# This would override the non-lazy CAS hal.
-ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
-    PRODUCT_PACKAGES += android.hardware.cas@1.1-service-lazy
-endif
 
 ###################################################################################
 # This is the End of target.mk file.
