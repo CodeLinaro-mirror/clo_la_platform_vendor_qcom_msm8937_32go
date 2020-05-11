@@ -205,6 +205,9 @@ camera.hal1.packagelist=com.skype.raider,com.google.android.talk
 persist.vendor.camera.display.umax=1920x1080
 persist.vendor.camera.display.lmax=1280x720
 
+#disable preview auto-restart for non-zsl capture
+persist.vendor.camera.feature.restart=0
+
 #set cutoff voltage to 3400mV
 ro.cutoff_voltage_mv=3400
 
