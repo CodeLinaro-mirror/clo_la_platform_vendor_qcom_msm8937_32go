@@ -270,6 +270,11 @@ service adsprpcd /system/vendor/bin/adsprpcd
     user media
     group media
 
+service adsprpcd_sensorspd /system/vendor/bin/adsprpcd sensorspd
+    class core
+    user system
+    group system
+
 on property:init.svc.dts_configurator=stopped
     start dtseagleservice
 
