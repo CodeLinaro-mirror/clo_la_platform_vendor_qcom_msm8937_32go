@@ -35,6 +35,8 @@ $(call inherit-product, build/make/target/product/gsi_keys.mk)
 endif
 endif
 
+ENABLE_DEFAULT_BOOTANIMATION := true
+
 TARGET_USES_AOSP := false
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
@@ -66,6 +68,9 @@ endif
 
 # Default A/B configuration.
 ENABLE_AB ?= false
+
+# Enable IPv6 tethering.
+ENABLE_RADVD := true
 
 TARGET_USES_NQ_NFC := false
 
@@ -483,6 +488,9 @@ endif
 ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
     $(call inherit-product, build/make/target/product/product_launched_with_o_mr1.mk)
 endif
+
+# Add for volome service
+PRODUCT_COPY_FILES += device/qcom/msm8937_32go/volume.cfg:/system/etc/volume.cfg
 
 ###################################################################################
 # This is the End of target.mk file.
