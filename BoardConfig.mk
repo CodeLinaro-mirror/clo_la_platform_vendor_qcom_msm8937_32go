@@ -20,6 +20,9 @@
 # In our environment to temporarily turn off the error checks and allow any tool to be used 
 export TEMPORARY_DISABLE_PATH_RESTRICTIONS = true
 
+# Don't build sources.xml
+export DISABLE_SOURCES_XML = true
+
 ### Dynamic partition Handling
 ifneq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
   ifeq ($(ENABLE_VENDOR_IMAGE), true)
