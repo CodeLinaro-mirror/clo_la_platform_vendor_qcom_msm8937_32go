@@ -70,6 +70,7 @@ endif
 #TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(PWD)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(shell pwd)/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9/bin/arm-linux-androidkernel-
 BOARD_USES_GENERIC_AUDIO := true
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
 
 USE_CAMERA_STUB := false
 
