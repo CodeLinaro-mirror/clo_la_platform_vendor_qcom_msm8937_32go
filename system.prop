@@ -230,3 +230,10 @@ ro.location.osnlp.package=com.google.android.gms
 ro.location.osnlp.region.package=
 # Add soft home, back and multitask keys
 qemu.hw.mainkeys=1
+
+# Set the default conf of diag and nfc
+def_diag_on=true
+def_nfc_on=true
+nfc_started=false
+diag_started=false
+nfc_hal_started=false
