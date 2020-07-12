@@ -1,3 +1,8 @@
+BOARD_COMMON_DIR := device/qcom/common
+BOARD_DLKM_DIR := device/qcom/common/dlkm
+BOARD_OPENSOURCE_DIR := vendor/qcom/proprietary
+BOARD_BT_DIR := hardware/qcom/bt
+
 ALLOW_MISSING_DEPENDENCIES=true
 # Enable AVB 2.0
 ifneq ($(wildcard kernel/msm-4.9),)
@@ -12,6 +17,7 @@ endif
 TARGET_USES_AOSP := false
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
+TARGET_SUPPORTS_WEARABLES := true
 
 #For targets which donot support vulkan
 TARGET_NOT_SUPPORT_VULKAN :=true
