@@ -272,6 +272,10 @@ PRODUCT_PACKAGES += libSubSystemShutdown
 
 PRODUCT_PACKAGES += wcnss_service
 
+#ImsService binaries
+PRODUCT_PACKAGES += imsd
+PRODUCT_PACKAGES += libqcimsservice
+
 # FBE support
 PRODUCT_COPY_FILES += \
     device/qcom/msm8937_32go/init.qti.qseecomd.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.qti.qseecomd.sh
