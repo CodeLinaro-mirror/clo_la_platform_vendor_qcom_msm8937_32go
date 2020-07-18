@@ -1,6 +1,5 @@
 BOARD_COMMON_DIR := device/qcom/common
 BOARD_DLKM_DIR := device/qcom/common/dlkm
-BOARD_OPENSOURCE_DIR := vendor/qcom/proprietary
 BOARD_BT_DIR := hardware/qcom/bt
 
 ALLOW_MISSING_DEPENDENCIES=true
