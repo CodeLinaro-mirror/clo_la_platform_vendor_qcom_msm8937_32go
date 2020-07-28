@@ -47,7 +47,7 @@ endif
 # Default A/B configuration.
 ENABLE_AB ?= false
 
-TARGET_USES_NQ_NFC := false
+TARGET_USES_NQ_NFC := true
 
 ifneq ($(wildcard kernel/msm-3.18),)
     TARGET_KERNEL_VERSION := 3.18
