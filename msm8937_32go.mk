@@ -424,6 +424,15 @@ endif
 PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
 PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
 
+ifeq ($(TARGET_HAS_LOW_RAM),true)
+  PRODUCT_PACKAGES += Launcher3QuickStepGo
+endif
+
+# Include CAS lazy hal on Go target.
+# This would override the non-lazy CAS hal.
+PRODUCT_PACKAGES += \
+     android.hardware.cas@1.2-service-lazy
+
 # On P, classes*.dex of privileged apps are left uncompressed by default
 # For Go targets, compress them to save disk space.
 DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
