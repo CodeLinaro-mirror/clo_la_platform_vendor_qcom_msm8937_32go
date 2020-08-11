@@ -172,8 +172,11 @@ ro.hwui.text_large_cache_height=2048
 
 #Enable B service adj transition by default
 ro.vendor.qti.sys.fw.bservice_enable=true
-ro.vendor.qti.sys.fw.bservice_limit=5
+ro.vendor.qti.sys.fw.bservice_limit=4
 ro.vendor.qti.sys.fw.bservice_age=5000
+
+# Reduce background apps limit to 8 on wearables
+ro.vendor.qti.sys.fw.bg_apps_limit=8
 
 #Trim properties
 ro.vendor.qti.sys.fw.use_trim_settings=true
