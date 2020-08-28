@@ -96,7 +96,7 @@ PRODUCT_CHARACTERISTICS := nosdcard,watch
 
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.vidc.disable.split.mode=1 \
-    vendor.mediacodec.binder.size=4
+    vendor.mediacodec.binder.size=6
 
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapminfree=6m \
