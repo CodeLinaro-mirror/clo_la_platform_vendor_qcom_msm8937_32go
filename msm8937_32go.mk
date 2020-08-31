@@ -35,9 +35,14 @@ $(call inherit-product, build/make/target/product/gsi_keys.mk)
 endif
 endif
 
+BOARD_DLKM_DIR := device/qcom/common/dlkm
+BOARD_DISPLAY_HAL := hardware/qcom/display
+BOARD_BT_DIR := hardware/qcom/bt
+
 TARGET_USES_AOSP := false
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
+TARGET_SUPPORTS_WEARABLES := true
 
 TARGET_SYSTEM_PROP := device/qcom/msm8937_32go/system.prop
 #Go variant flag
