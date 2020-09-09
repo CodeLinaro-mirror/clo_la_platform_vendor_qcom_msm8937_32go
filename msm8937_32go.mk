@@ -308,11 +308,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
      device/qcom/msm8937_32go/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
 
-# Vibrator
-PRODUCT_PACKAGES += \
-    android.hardware.vibrator@1.0-impl \
-    android.hardware.vibrator@1.0-service
-
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power@1.0-service \
@@ -423,6 +418,15 @@ endif
 # Enable DM file preopting to reduce first boot time
 PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
 PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
+
+ifeq ($(TARGET_HAS_LOW_RAM),true)
+  PRODUCT_PACKAGES += Launcher3QuickStepGo
+endif
+
+# Include CAS lazy hal on Go target.
+# This would override the non-lazy CAS hal.
+PRODUCT_PACKAGES += \
+     android.hardware.cas@1.2-service-lazy
 
 # On P, classes*.dex of privileged apps are left uncompressed by default
 # For Go targets, compress them to save disk space.
