@@ -184,3 +184,8 @@ vendor.camera.aux.packagelist=org.codeaurora.snapcam
 #Whitelisting the below packages
 persist.vendor.camera.privapp.list=org.codeaurora.snapcam
 persist.camera.privapp.list=org.codeaurora.snapcam
+
+# For KaiOS
+
+#enable hwc control.
+persis.hwc.powermode=true
