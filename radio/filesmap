@@ -28,18 +28,20 @@
 # filename              partition
 
 NON-HLOS.bin            /dev/block/bootdevice/by-name/modem
+sec.bin                 /dev/block/bootdevice/by-name/sec
+fsg.bin                 /dev/block/bootdevice/by-name/fsg
+adspso.bin              /dev/block/bootdevice/by-name/dsp
+mdtp.bin                /dev/block/bootdevice/by-name/mdtp
 
 sbl1.mbn                /dev/block/bootdevice/by-name/sbl1
 tz.mbn                  /dev/block/bootdevice/by-name/tz
 rpm.mbn                 /dev/block/bootdevice/by-name/rpm
 emmc_appsboot.mbn       /dev/block/bootdevice/by-name/aboot
-adspso.bin              /dev/block/bootdevice/by-name/dsp
 devcfg.mbn              /dev/block/bootdevice/by-name/devcfg
 lksecapp.mbn            /dev/block/bootdevice/by-name/lksecapp
 cmnlib.mbn              /dev/block/bootdevice/by-name/cmnlib
 cmnlib64.mbn            /dev/block/bootdevice/by-name/cmnlib64
 keymaster.mbn           /dev/block/bootdevice/by-name/keymaster
-mdtp.img                /dev/block/bootdevice/by-name/mdtp
 vbmeta.img              /dev/block/bootdevice/by-name/vbmeta
 dtbo.img                /dev/block/bootdevice/by-name/dtbo
 vbmeta_system.img       /dev/block/bootdevice/by-name/vbmeta_system
