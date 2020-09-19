@@ -395,7 +395,9 @@ TARGET_MOUNT_POINTS_SYMLINKS := false
 # Inherit Go default properties, sets is-low-ram-device flag etc.
 $(call inherit-product, build/target/product/go_defaults.mk)
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
+TARGET_SYSTEM_PROP += build/make/target/board/go_defaults_512.prop
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
+PRODUCT_PROPERTY_OVERRIDES += ro.lmk.upgrade_pressure=0
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 
 SPF_DISABLE_MODULE := true
