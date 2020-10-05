@@ -434,11 +434,19 @@ PRODUCT_PACKAGES += \
 # For Go targets, compress them to save disk space.
 DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
 
+# Disable skip validate
+PRODUCT_PROPERTY_OVERRIDES += \
+  vendor.display.disable_skip_validate=1
+
 # For bringup
 WLAN_BRINGUP_NEW_SP := true
 DISP_BRINGUP_NEW_SP := true
 CAM_BRINGUP_NEW_SP := true
 SEC_USERSPACE_BRINGUP_NEW_SP := true
+
+#vendor prop to disable advanced network scanning
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.vendor.radio.enableadvancedscan=false
 
 # Enable telephpony ims feature
 PRODUCT_COPY_FILES += \
