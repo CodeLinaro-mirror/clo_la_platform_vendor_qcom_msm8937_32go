@@ -230,7 +230,7 @@ AUDIO_DLKM += audio_analog_cdc.ko
 AUDIO_DLKM += audio_native.ko
 AUDIO_DLKM += audio_machine_sdm450.ko
 AUDIO_DLKM += audio_machine_ext_sdm450.ko
-PRODUCT_PACKAGES += $(AUDIO_DLKM)
+#PRODUCT_PACKAGES += $(AUDIO_DLKM)
 endif
 
 # MIDI feature
