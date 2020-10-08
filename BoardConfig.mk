@@ -61,7 +61,7 @@ BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
 
 BUILD_BROKEN_NINJA_USES_ENV_VARS := SDCLANG_AE_CONFIG SDCLANG_CONFIG SDCLANG_SA_ENABLED SDCLANG_CONFIG_AOSP
 BUILD_BROKEN_NINJA_USES_ENV_VARS += TEMPORARY_DISABLE_PATH_RESTRICTIONS
-BUILD_BROKEN_NINJA_USES_ENV_VARS += RTIC_MPGEN
+
 
 ifeq ($(TARGET_ARCH),)
 TARGET_ARCH := arm
@@ -190,6 +190,20 @@ else ifneq ($(wildcard kernel/msm-4.9),)
         TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-4.9/recovery_non-AB_non-split_variant.fstab
       endif
     endif
+else ifneq ($(wildcard kernel/msm-4.14),)
+    ifeq ($(ENABLE_AB),true)
+      ifeq ($(ENABLE_VENDOR_IMAGE), true)
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-4.14/recovery_AB_split_variant.fstab
+      else
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-4.14/recovery_AB_non-split_variant.fstab
+      endif
+    else
+      ifeq ($(ENABLE_VENDOR_IMAGE), true)
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-4.14/recovery_non-AB_split_variant.fstab
+      else
+        TARGET_RECOVERY_FSTAB := device/qcom/msm8937_32go/fstabs-4.14/recovery_non-AB_non-split_variant.fstab
+      endif
+    endif
 else
     $(warning "Unknown kernel")
 endif
@@ -203,7 +217,7 @@ BOARD_USERDATAIMAGE_PARTITION_SIZE := 1971322880
 BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
 BOARD_OEMIMAGE_PARTITION_SIZE := 268435456
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
-ifeq ($(TARGET_KERNEL_VERSION), 4.9)
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
 BOARD_DTBOIMG_PARTITION_SIZE := 0x0800000
 endif
 
@@ -213,7 +227,7 @@ TARGET_COPY_OUT_VENDOR := vendor
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 endif
 
-ifeq ($(TARGET_KERNEL_VERSION), 4.9)
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9))
 BOARD_VENDOR_KERNEL_MODULES := \
     $(KERNEL_MODULES_OUT)/audio_apr.ko \
     $(KERNEL_MODULES_OUT)/pronto_wlan.ko \
@@ -242,7 +256,7 @@ BOARD_VENDOR_KERNEL_MODULES := \
     $(KERNEL_MODULES_OUT)/audio_machine_ext_sdm450.ko
 endif
 
-ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
      BOARD_KERNEL_CMDLINE := mem=1G console=ttyMSM0,115200,n8 androidboot.console=ttyMSM0 androidboot.hardware=qcom androidboot.memcg=true user_debug=30 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlycon=msm_hsl_uart,0x78B0000 vmalloc=300M androidboot.usbconfigfs=true cgroup.memory=nokmem,nosocket loop.max_part=7
 else ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
      BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom androidboot.memcg=true user_debug=30 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlycon=msm_hsl_uart,0x78B0000 loop.max_part=7
@@ -324,7 +338,7 @@ endif
 
 FEATURE_QCRIL_UIM_SAP_SERVER_MODE := true
 
-ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
     BOARD_SYSTEMSDK_VERSIONS:=28
     BOARD_VNDK_VERSION:= current
     # 64-bit binder interface is mandatory from Android P
@@ -332,7 +346,7 @@ ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
 endif
 
 #Generate DTBO image
-ifeq ($(TARGET_KERNEL_VERSION), 4.9)
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
 BOARD_KERNEL_SEPARATED_DTBO := true
 PMIC_QG_SUPPORT := true
 endif
