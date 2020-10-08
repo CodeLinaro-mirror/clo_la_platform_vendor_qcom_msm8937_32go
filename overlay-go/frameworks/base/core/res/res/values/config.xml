@@ -59,4 +59,12 @@
    <bool name="config_swipe_up_gesture_setting_available">true</bool>
 
    <bool name="config_enableAppWidgetService">true</bool>
+
+   <!--- Launcher - configure high/low-res scales for task snapshots -->
+   <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.8</item>
+   <item name="config_lowResTaskSnapshotScale" format="float" type="dimen">0.3</item>
+
+   <!-- Configure 16-bit task snapshots -->
+   <bool name="config_use16BitTaskSnapshotPixelFormat">true</bool>
+
 </resources>
