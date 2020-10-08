@@ -46,14 +46,24 @@ else ifneq ($(wildcard kernel/msm-4.9),)
    else
       KERNEL_DEFCONFIG := spyro_defconfig
    endif
+else ifneq ($(wildcard kernel/msm-4.14),)
+   ifeq ($(TARGET_BUILD_VARIANT),user)
+      KERNEL_DEFCONFIG := vendor/spyro-perf_defconfig
+   else
+      KERNEL_DEFCONFIG := vendor/spyro_defconfig
+   endif
   endif
 endif
 
 ifeq ($(TARGET_KERNEL_SOURCE),)
+ifneq ($(wildcard kernel/msm-4.9),)
      TARGET_KERNEL_SOURCE := kernel/msm-4.9
+else ifneq ($(wildcard kernel/msm-4.14),)
+     TARGET_KERNEL_SOURCE := kernel/msm-4.14
+endif
 endif
 
-ifeq ($(TARGET_KERNEL_VERSION), 4.9)
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
 DTC := $(HOST_OUT_EXECUTABLES)/dtc$(HOST_EXECUTABLE_SUFFIX)
 
 TEMP_TOP=$(shell pwd)
@@ -62,21 +72,28 @@ TARGET_KERNEL_MAKE_ENV += CONFIG_BUILD_ARM64_DT_OVERLAY=y
 TARGET_KERNEL_MAKE_ENV += HOSTCC=$(TEMP_TOP)/$(SOONG_LLVM_PREBUILTS_PATH)/clang
 TARGET_KERNEL_MAKE_ENV += HOSTAR=$(TEMP_TOP)/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/bin/x86_64-linux-ar
 TARGET_KERNEL_MAKE_ENV += HOSTLD=$(TEMP_TOP)/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/bin/x86_64-linux-ld
-TARGET_KERNEL_MAKE_ENV += HOSTCFLAGS="-I$$(pwd)/kernel/msm-4.9/include/uapi -I/usr/include -I/usr/include/x86_64-linux-gnu -L/usr/lib -L/usr/lib/x86_64-linux-gnu -fuse-ld=lld"
+ifneq ($(wildcard kernel/msm-4.9),)
+	TARGET_KERNEL_MAKE_ENV += HOSTCFLAGS="-I$$(pwd)/kernel/msm-4.9/include/uapi -I/usr/include -I/usr/include/x86_64-linux-gnu -L/usr/lib -L/usr/lib/x86_64-linux-gnu -fuse-ld=lld"
+else ifneq ($(wildcard kernel/msm-4.14),)
+	TARGET_KERNEL_MAKE_ENV += HOSTCFLAGS="-I$$(pwd)/kernel/msm-4.14/include/uapi -I/usr/include -I/usr/include/x86_64-linux-gnu -L/usr/lib -L/usr/lib/x86_64-linux-gnu -fuse-ld=lld"
+endif
 TARGET_KERNEL_MAKE_ENV += HOSTLDFLAGS="-L/usr/lib -L/usr/lib/x86_64-linux-gnu -fuse-ld=lld"
 
 #Enable llvm support for kernel
 KERNEL_LLVM_SUPPORT := true
+
 
 #Enable sd-llvm suppport for kernel
 KERNEL_SD_LLVM_SUPPORT := true
 endif
 
 include $(TARGET_KERNEL_SOURCE)/AndroidKernel.mk
-ifeq ($(TARGET_KERNEL_VERSION), 4.9)
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
 $(TARGET_PREBUILT_KERNEL): $(DTC)
 endif
-
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
+real_cc := REAL_CC=$(KERNEL_LLVM_BIN) CLANG_TRIPLE=arm-linux-gnueabi
+endif
 $(INSTALLED_KERNEL_TARGET): $(TARGET_PREBUILT_KERNEL) | $(ACP)
 	$(transform-prebuilt-to-target)
 
@@ -134,6 +151,12 @@ else ifneq ($(wildcard kernel/msm-4.9),)
       LOCAL_SRC_FILES    := fstabs-4.9/fstab_AB_variant.qti
     else
       LOCAL_SRC_FILES    := fstabs-4.9/fstab_non_AB_variant.qti
+    endif
+else ifneq ($(wildcard kernel/msm-4.14),)
+    ifeq ($(ENABLE_AB), true)
+      LOCAL_SRC_FILES    := fstabs-4.14/fstab_AB_variant.qti
+    else
+      LOCAL_SRC_FILES    := fstabs-4.14/fstab_non_AB_variant.qti
     endif
 else
     $(warning "Unknown kernel")

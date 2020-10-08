@@ -1,3 +1,15 @@
+ifneq ($(wildcard kernel/msm-3.18),)
+    TARGET_KERNEL_VERSION := 3.18
+    $(warning "Build with 3.18 kernel.")
+else ifneq ($(wildcard kernel/msm-4.9),)
+    TARGET_KERNEL_VERSION := 4.9
+    $(warning "Build with 4.9 kernel")
+else ifneq ($(wildcard kernel/msm-4.14),)
+    TARGET_KERNEL_VERSION := 4.14
+    $(warning "Build with 4.14 kernel")
+else
+    $(warning "Unknown kernel")
+endif
 ALLOW_MISSING_DEPENDENCIES=true
 
 # Default A/B configuration.
@@ -19,7 +31,7 @@ endif
 endif
 
 # Enable AVB 2.0
-ifneq ($(wildcard kernel/msm-4.9),)
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
 BOARD_AVB_ENABLE := true
 
 ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
@@ -73,16 +85,6 @@ endif
 ENABLE_AB ?= false
 
 TARGET_USES_NQ_NFC := false
-
-ifneq ($(wildcard kernel/msm-3.18),)
-    TARGET_KERNEL_VERSION := 3.18
-    $(warning "Build with 3.18 kernel.")
-else ifneq ($(wildcard kernel/msm-4.9),)
-    TARGET_KERNEL_VERSION := 4.9
-    $(warning "Build with 4.9 kernel")
-else
-    $(warning "Unknown kernel")
-endif
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
@@ -205,7 +207,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:system/etc/permissions/android.hardware.sensor.stepdetector.xml
 
 #Audio DLKM
-ifeq ($(TARGET_KERNEL_VERSION), 4.9)
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
 AUDIO_DLKM := audio_apr.ko
 AUDIO_DLKM += audio_q6_notifier.ko
 AUDIO_DLKM += audio_adsp_loader.ko
@@ -364,7 +366,7 @@ PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-impl \
 endif
 
 #Enable KEYMASTER 4.0 for Android P not for OTA's
-ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
     ENABLE_KM_4_0 := true
 endif
 
@@ -407,7 +409,7 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 
 SPF_DISABLE_MODULE := true
 
-ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.9 4.14))
     # Enable vndk-sp Libraries
     PRODUCT_PACKAGES += vndk_package
     PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
