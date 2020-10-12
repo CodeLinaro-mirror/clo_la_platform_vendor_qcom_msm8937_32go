@@ -1,3 +1,4 @@
+BOARD_COMMON_DIR := device/qcom/common
 ifneq ($(wildcard kernel/msm-3.18),)
     TARGET_KERNEL_VERSION := 3.18
     $(warning "Build with 3.18 kernel.")
