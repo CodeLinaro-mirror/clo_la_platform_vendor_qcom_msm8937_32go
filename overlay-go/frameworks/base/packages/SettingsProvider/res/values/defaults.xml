@@ -28,6 +28,7 @@
     IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE
 -->
 <resources>
+    <integer name="def_screen_off_timeout">600000</integer>
     <bool name="def_bluetooth_on">false</bool>
     <bool name="def_restrict_background_data">false</bool>
     <bool name="def_accelerometer_rotation">false</bool>
