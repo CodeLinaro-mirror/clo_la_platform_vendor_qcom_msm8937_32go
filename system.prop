@@ -173,3 +173,6 @@ ro.cutoff_voltage_mv=3400
 
 #enable lazy hal for BT
 ro.vendor.bt.enablelazyhal=true
+
+# Add soft home, back and multitask keys
+qemu.hw.mainkeys=1
