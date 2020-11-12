@@ -184,3 +184,6 @@ vendor.camera.aux.packagelist=org.codeaurora.snapcam
 #Whitelisting the below packages
 persist.vendor.camera.privapp.list=org.codeaurora.snapcam
 persist.camera.privapp.list=org.codeaurora.snapcam
+
+# disable media.metrics service querying
+persist.media.metrics.enabled=0
