@@ -504,9 +504,3 @@ PRODUCT_COPY_FILES += device/qcom/msm8937_32go/volume.cfg:/system/etc/volume.cfg
 ###################################################################################
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/*.mk)
 ###################################################################################
-
-BOARD_ENABLE_FOTA_KAI := true
-# set right map file path bellow, which can reduce the move operator in progress of ota install
-#PRODUCT_SYSTEM_BASE_FS_PATH := device/qcom/map/system.map
-#PRODUCT_VENDOR_BASE_FS_PATH := device/qcom/map/vendor.map
-#PRODUCT_PRODUCT_BASE_FS_PATH := device/qcom/map/product.map
