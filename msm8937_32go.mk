@@ -498,8 +498,6 @@ endif
 # Add for volome service
 PRODUCT_COPY_FILES += device/qcom/msm8937_32go/volume.cfg:/system/etc/volume.cfg
 
-MOZ_SANDBOX_GPU_NODE := "adreno"
-
 ###################################################################################
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
