@@ -188,4 +188,4 @@ persist.camera.privapp.list=org.codeaurora.snapcam
 # For KaiOS
 
 #enable hwc control.
-persist.hwc.powermode=true
+persis.hwc.powermode=true
