@@ -171,6 +171,12 @@ persist.vendor.camera.display.lmax=1280x720
 #set cutoff voltage to 3400mV
 ro.cutoff_voltage_mv=3400
 
+#Enable WearQSTA
+ro.vendor.sensors.wearqstp=1
+
+#WearQSTA Wakelock by default disabled
+ro.vendor.sensors.wearqstp.lock=0
+
 #enable lazy hal for BT
 ro.vendor.bt.enablelazyhal=true
 
