@@ -71,4 +71,11 @@
 	6  UI_MODE_TYPE_WATCH
 	Any other values will have surprising consequences. -->
    <integer name="config_defaultUiModeType">6</integer>
+
+   <!-- Enable doze mode -->
+   <string name="config_dozeComponent">com.qualcomm.qti.contextualmode/com.qualcomm.qti.contextualmode.ContextualModeDozeService</string>
+   <bool name="config_dozeAfterScreenOff">false</bool>
+   <!-- Screen brightness when dozing. -->
+   <integer name="config_screenBrightnessDoze">17</integer>
+   <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
 </resources>
