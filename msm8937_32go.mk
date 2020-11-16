@@ -144,6 +144,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapgrowthlimit=128m \
     dalvik.vm.heapsize=256m
 
+PRODUCT_PROPERTY_OVERRIDES += persist.radio.multisim.config=ssss
+
 $(call inherit-product, device/qcom/common/common.mk)
 PRODUCT_NAME := msm8937_32go
 PRODUCT_DEVICE := msm8937_32go
@@ -418,7 +420,6 @@ endif
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/system/vendor/lib/libril-qc-qmi-1.so
 PRODUCT_PROPERTY_OVERRIDES += vendor.rild.libpath=/system/vendor/lib/libril-qc-qmi-1.so
 
-PRODUCT_PROPERTY_OVERRIDES += persist.radio.multisim.config=ssss
 PRODUCT_PROPERTY_OVERRIDES += ro.config.ringtone=Ring_Synth_04.ogg
 
 ifeq ($(ENABLE_AB),true)
