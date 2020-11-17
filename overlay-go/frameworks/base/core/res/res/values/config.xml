@@ -61,6 +61,10 @@
 
    <bool name="config_showNavigationBar">false</bool>
 
+   <bool name="config_supportsMultiDisplay">false</bool>
+   <bool name="config_supportsSplitScreenMultiWindow">false</bool>
+   <bool name="config_enableUpdateableTimeZoneRules">false</bool>
+
    <bool name="config_swipe_up_gesture_setting_available">true</bool>
 
    <bool name="config_enableAppWidgetService">true</bool>
