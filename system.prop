@@ -176,3 +176,5 @@ ro.vendor.bt.enablelazyhal=true
 
 # Add soft home, back and multitask keys
 qemu.hw.mainkeys=1
+# Create Swap disk, if below sys-prop enabled & also if device has lower (< 1 GB) RAM
+ro.vendor.qti.config.swap=true
