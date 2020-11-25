@@ -486,12 +486,6 @@ SEC_USERSPACE_BRINGUP_NEW_SP := true
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 
-# Include CAS lazy hal on Go target.
-# This would override the non-lazy CAS hal.
-ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
-    PRODUCT_PACKAGES += android.hardware.cas@1.1-service-lazy
-endif
-
 ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
     $(call inherit-product, build/make/target/product/product_launched_with_o_mr1.mk)
 endif
