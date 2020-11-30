@@ -87,4 +87,6 @@
    <!-- Screen brightness when dozing. -->
    <integer name="config_screenBrightnessDoze">17</integer>
    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
+
+   <integer name="config_shortPressOnPowerBehavior">3</integer>
 </resources>
