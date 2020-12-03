@@ -329,9 +329,8 @@ PRODUCT_COPY_FILES += \
      device/qcom/msm8937_32go/powerhint.xml:system/etc/powerhint.xml
 
 #Healthd packages
-# Disable below modules for building to save Memory.
-# android.hardware.health@2.0-service
 PRODUCT_PACKAGES += android.hardware.health@2.0-impl \
+                    android.hardware.health@2.0-service \
                    libhealthd.msm
 
 PRODUCT_FULL_TREBLE_OVERRIDE := true
