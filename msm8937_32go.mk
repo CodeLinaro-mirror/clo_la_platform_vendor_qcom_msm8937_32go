@@ -182,10 +182,12 @@ DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/msm8937_32go/framework_manifest.xm
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml
 
+# Disable for building to save Memory
+# tcmiface
 ifneq ($(strip $(QCPATH)),)
 #    PRODUCT_BOOT_JARS += WfdCommon
 #    PRODUCT_BOOT_JARS += oem-services
-    PRODUCT_BOOT_JARS += tcmiface
+#    PRODUCT_BOOT_JARS += tcmiface
 #    PRODUCT_BOOT_JARS += dpmapi
 #    PRODUCT_BOOT_JARS += com.qti.location.sdk
 endif
@@ -203,8 +205,9 @@ PRODUCT_PACKAGES += libGLES_android
 PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 
 # ANT+ stack
+# Disable below modules for building to save Memory.
+# AntHalService
 PRODUCT_PACKAGES += \
-    AntHalService \
     libantradio \
     antradio_app
 
@@ -269,7 +272,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += fstab.qcom
 
 #OEM Services library
-PRODUCT_PACKAGES += oem-services
+# Disable below modules for building to save Memory.
+# oem-services
+#PRODUCT_PACKAGES += oem-services
 PRODUCT_PACKAGES += libsubsystem_control
 PRODUCT_PACKAGES += libSubSystemShutdown
 
