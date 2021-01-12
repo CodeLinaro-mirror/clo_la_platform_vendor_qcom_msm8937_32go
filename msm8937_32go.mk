@@ -40,6 +40,7 @@ ENABLE_DEFAULT_BOOTANIMATION := true
 TARGET_USES_AOSP := false
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
+KAI_OPTIMIZATION_FOR_AUDIO := true
 
 TARGET_SYSTEM_PROP := device/qcom/msm8937_32go/system.prop
 #Go variant flag
@@ -245,22 +246,15 @@ AUDIO_DLKM += audio_usf.ko
 AUDIO_DLKM += audio_pinctrl_wcd.ko
 AUDIO_DLKM += audio_swr.ko
 AUDIO_DLKM += audio_wcd_core.ko
-AUDIO_DLKM += audio_swr_ctrl.ko
-AUDIO_DLKM += audio_wsa881x.ko
 AUDIO_DLKM += audio_wsa881x_analog.ko
 AUDIO_DLKM += audio_platform.ko
-AUDIO_DLKM += audio_cpe_lsm.ko
-AUDIO_DLKM += audio_hdmi.ko
 AUDIO_DLKM += audio_stub.ko
 AUDIO_DLKM += audio_wcd9xxx.ko
 AUDIO_DLKM += audio_mbhc.ko
-AUDIO_DLKM += audio_wcd9335.ko
-AUDIO_DLKM += audio_wcd_cpe.ko
 AUDIO_DLKM += audio_digital_cdc.ko
 AUDIO_DLKM += audio_analog_cdc.ko
 AUDIO_DLKM += audio_native.ko
 AUDIO_DLKM += audio_machine_sdm450.ko
-AUDIO_DLKM += audio_machine_ext_sdm450.ko
 PRODUCT_PACKAGES += $(AUDIO_DLKM)
 endif
 

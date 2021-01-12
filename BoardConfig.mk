@@ -15,7 +15,7 @@
 # config.mk
 #
 # Product-specific compile-time definitions.
-#
+
 
 # In our environment to temporarily turn off the error checks and allow any tool to be used 
 export TEMPORARY_DISABLE_PATH_RESTRICTIONS = true
@@ -218,22 +218,15 @@ BOARD_VENDOR_KERNEL_MODULES := \
     $(KERNEL_MODULES_OUT)/audio_pinctrl_wcd.ko \
     $(KERNEL_MODULES_OUT)/audio_swr.ko \
     $(KERNEL_MODULES_OUT)/audio_wcd_core.ko \
-    $(KERNEL_MODULES_OUT)/audio_swr_ctrl.ko \
-    $(KERNEL_MODULES_OUT)/audio_wsa881x.ko \
     $(KERNEL_MODULES_OUT)/audio_wsa881x_analog.ko \
     $(KERNEL_MODULES_OUT)/audio_platform.ko \
-    $(KERNEL_MODULES_OUT)/audio_cpe_lsm.ko \
-    $(KERNEL_MODULES_OUT)/audio_hdmi.ko \
     $(KERNEL_MODULES_OUT)/audio_stub.ko \
     $(KERNEL_MODULES_OUT)/audio_wcd9xxx.ko \
     $(KERNEL_MODULES_OUT)/audio_mbhc.ko \
-    $(KERNEL_MODULES_OUT)/audio_wcd9335.ko \
-    $(KERNEL_MODULES_OUT)/audio_wcd_cpe.ko \
     $(KERNEL_MODULES_OUT)/audio_digital_cdc.ko \
     $(KERNEL_MODULES_OUT)/audio_analog_cdc.ko \
     $(KERNEL_MODULES_OUT)/audio_native.ko \
-    $(KERNEL_MODULES_OUT)/audio_machine_sdm450.ko \
-    $(KERNEL_MODULES_OUT)/audio_machine_ext_sdm450.ko
+    $(KERNEL_MODULES_OUT)/audio_machine_sdm450.ko
 endif
 
 ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
