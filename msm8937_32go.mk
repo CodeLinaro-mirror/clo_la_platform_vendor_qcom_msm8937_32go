@@ -81,6 +81,17 @@ ifeq ($(TARGET_USES_AOSP),true)
 TARGET_DISABLE_DASH := true
 endif
 
+ifeq ($(TARGET_KERNEL_VERSION), 4.19)
+#Enable llvm support for kernel
+KERNEL_LLVM_SUPPORT := true
+
+#Enable sd-llvm support for kernel
+KERNEL_SD_LLVM_SUPPORT := true
+
+#Enable libion support
+LIBION_PATH_INCLUDES := true
+endif
+
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8937_32go/overlay-go
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
