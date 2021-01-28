@@ -305,8 +305,10 @@ PRODUCT_PACKAGES += \
     wificond \
     wifilogd
 
-PRODUCT_PACKAGES += telephony-ext
-PRODUCT_BOOT_JARS += telephony-ext
+# Disable below modules for building to save Memory.
+# telephony-ext
+#PRODUCT_PACKAGES += telephony-ext
+#PRODUCT_BOOT_JARS += telephony-ext
 
 # Defined the locales
 PRODUCT_LOCALES := en_US
