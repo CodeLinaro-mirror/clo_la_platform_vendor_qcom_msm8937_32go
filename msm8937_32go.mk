@@ -28,11 +28,19 @@ ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
   PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
   # Enable incremental FS feature
   PRODUCT_PROPERTY_OVERRIDES += ro.incremental.enable=1
+
+  #Enable Light AIDL HAL
+  PRODUCT_PACKAGES += android.hardware.lights-service.qti
 else
   ENABLE_AB ?= false
   ENABLE_VIRTUAL_AB := false
   BOARD_DYNAMIC_PARTITION_ENABLE ?= false
   $(call inherit-product, build/make/target/product/product_launched_with_p.mk)
+
+  #Enable Light HIDL HAL
+  PRODUCT_PACKAGES += \
+  android.hardware.light@2.0-impl \
+  android.hardware.light@2.0-service-lazy
 endif
 
 ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
@@ -252,10 +260,7 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.1-impl \
     android.hardware.graphics.composer@2.1-service \
     android.hardware.memtrack@1.0-impl \
-    android.hardware.memtrack@1.0-service \
-    android.hardware.light@2.0-impl \
-    android.hardware.light@2.0-service-lazy \
-    android.hardware.configstore@1.0-service
+    android.hardware.memtrack@1.0-service
 
 
 # Feature definition files for msm8937
@@ -396,8 +401,6 @@ PRODUCT_PACKAGES += \
     libandroid_net \
     libandroid_net_32
 
-#Enable Lights Impl HAL Compilation
-PRODUCT_PACKAGES += android.hardware.light@2.0-impl
 
 #set KMGK_USE_QTI_SERVICE to true to enable QTI KEYMASTER and GATEKEEPER HIDLs
 ifeq ($(ENABLE_VENDOR_IMAGE), true)
