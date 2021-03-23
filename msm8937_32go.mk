@@ -411,10 +411,10 @@ PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-impl \
                     android.hardware.keymaster@3.0-service
 endif
 
-#Enable KEYMASTER 4.0 for Android P not for OTA's
-ENABLE_KM_4_0 := true
+#Enable KEYMASTER 4.1 for Android R not for OTA's
+ENABLE_KM_4_1 := true
 
-ifeq ($(ENABLE_KM_4_0), true)
+ifeq ($(ENABLE_KM_4_1), true)
     DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/keymaster.xml
 else
     DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/keymaster_ota.xml
