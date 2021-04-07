@@ -297,7 +297,3 @@ service vendor.qrtr-ns /vendor/bin/qrtr-ns -f
     user vendor_qrtr
     group vendor_qrtr
     capabilities NET_BIND_SERVICE
-    disabled
-
-on property:ctl.vendor.qrtrns_enable=1
-   start vendor.qrtr-ns
