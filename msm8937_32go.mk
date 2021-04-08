@@ -15,7 +15,7 @@ endif
 ifeq ($(TARGET_KERNEL_VERSION), 4.9)
 SHIPPING_API_LEVEL := 28
 else
-SHIPPING_API_LEVEL := 29
+SHIPPING_API_LEVEL := 30
 endif
 
 #### Turning BOARD_DYNAMIC_PARTITION_ENABLE flag to TRUE will enable dynamic partition/super image creation.
@@ -231,7 +231,9 @@ KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTAL
                      com.qti.dpmframework
 
 DEVICE_MANIFEST_FILE := device/qcom/msm8937_32go/manifest.xml
-ifeq ($(SHIPPING_API_LEVEL),29)
+ifeq ($(strip $(SHIPPING_API_LEVEL)), 30)
+    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_5.xml
+else ifeq ($(strip $(SHIPPING_API_LEVEL)), 29)
     DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_4.xml
 else
     DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_3.xml
