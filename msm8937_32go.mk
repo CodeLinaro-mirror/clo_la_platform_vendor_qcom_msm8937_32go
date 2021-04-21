@@ -24,10 +24,30 @@ ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
   ENABLE_AB ?= true
   BOARD_DYNAMIC_PARTITION_ENABLE ?= true
   PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
+  # Enable incremental FS feature
+  PRODUCT_PROPERTY_OVERRIDES += ro.incremental.enable=1
+
+  #Enable Light AIDL HAL
+  PRODUCT_PACKAGES += android.hardware.lights-service.qti
+  #Display/Graphics
+  PRODUCT_PACKAGES += \
+  vendor.qti.hardware.display.allocator-service \
+  android.hardware.graphics.mapper@3.0-impl-qti-display \
+  android.hardware.graphics.mapper@4.0-impl-qti-display
 else
   ENABLE_AB ?= false
   BOARD_DYNAMIC_PARTITION_ENABLE ?= false
   $(call inherit-product, build/make/target/product/product_launched_with_p.mk)
+
+  #Enable Light HIDL HAL
+  PRODUCT_PACKAGES += \
+  android.hardware.light@2.0-impl \
+  android.hardware.light@2.0-service-lazy
+  #Display/Graphics
+  PRODUCT_PACKAGES += \
+  android.hardware.graphics.allocator@2.0-impl \
+  android.hardware.graphics.allocator@2.0-service \
+  android.hardware.graphics.mapper@2.0-impl-2.1
 endif
 
 ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
@@ -56,8 +76,10 @@ BOARD_AVB_ENABLE := true
 ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
 # Enable product partition
 PRODUCT_BUILD_PRODUCT_IMAGE := true
+# Enable System_ext
+PRODUCT_BUILD_SYSTEM_EXT_IMAGE := true
 # enable vbmeta_system
-BOARD_AVB_VBMETA_SYSTEM := system product
+BOARD_AVB_VBMETA_SYSTEM := system product system_ext
 BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
 BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
@@ -83,6 +105,11 @@ ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
       FILESYSTEM_TYPE_vendor=ext4 \
       POSTINSTALL_OPTIONAL_vendor=true
  endif
+endif
+
+# Include mainline components
+ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
+  PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := true
 endif
 
 TARGET_USES_AOSP := false
@@ -234,16 +261,10 @@ PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 
 # Display/Graphics
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.allocator@2.0-impl \
-    android.hardware.graphics.allocator@2.0-service \
-    android.hardware.graphics.mapper@2.0-impl-2.1 \
     android.hardware.graphics.composer@2.1-impl \
     android.hardware.graphics.composer@2.1-service \
     android.hardware.memtrack@1.0-impl \
-    android.hardware.memtrack@1.0-service \
-    android.hardware.light@2.0-impl \
-    android.hardware.light@2.0-service-lazy \
-    android.hardware.configstore@1.0-service
+    android.hardware.memtrack@1.0-service
 
 
 # Feature definition files for msm8937
@@ -363,10 +384,11 @@ PRODUCT_COPY_FILES += \
      device/qcom/msm8937_32go/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
 
 # Power
+ifeq (false,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
 PRODUCT_PACKAGES += \
     android.hardware.power@1.0-service \
     android.hardware.power@1.0-impl
-
+endif
 # Camera configuration file. Shared by passthrough/binderized camera HAL
 PRODUCT_PACKAGES += camera.device@3.2-impl
 PRODUCT_PACKAGES += camera.device@1.0-impl
@@ -382,8 +404,6 @@ PRODUCT_PACKAGES += \
     libandroid_net \
     libandroid_net_32
 
-#Enable Lights Impl HAL Compilation
-PRODUCT_PACKAGES += android.hardware.light@2.0-impl
 
 #set KMGK_USE_QTI_SERVICE to true to enable QTI KEYMASTER and GATEKEEPER HIDLs
 ifeq ($(ENABLE_VENDOR_IMAGE), true)
@@ -398,13 +418,21 @@ PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-impl \
                     android.hardware.keymaster@3.0-service
 endif
 
-#Enable KEYMASTER 4.0 for Android P not for OTA's
-ENABLE_KM_4_0 := true
+#Enable KEYMASTER 4.1 for Android R not for OTA's
+ENABLE_KM_4_1 := true
 
-ifeq ($(ENABLE_KM_4_0), true)
+ifeq ($(ENABLE_KM_4_1), true)
     DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/keymaster.xml
 else
     DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/keymaster_ota.xml
+endif
+
+#Enable Metadata Encryption V2 and Adoptable storage support only for kernel 4.19 based devices
+ifeq ($(TARGET_KERNEL_VERSION), 4.19)
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.crypto.dm_default_key.options_format.version = 2 \
+    ro.crypto.volume.metadata.method = dm-default-key \
+    ro.crypto.volume.filenames_mode = "aes-256-cts"
 endif
 
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/system/vendor/lib/libril-qc-qmi-1.so

@@ -35,6 +35,9 @@ else
   TARGET_COPY_OUT_PRODUCT := product
   BOARD_USES_PRODUCTIMAGE := true
   BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
+  # System_ext support
+  TARGET_COPY_OUT_SYSTEM_EXT := system_ext
+  BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
   # Define the Dynamic Partition sizes and groups.
   ifeq ($(ENABLE_AB), true)
     BOARD_SUPER_PARTITION_SIZE := 3003121664
@@ -43,7 +46,7 @@ else
   endif
   BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
   BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 1499463680
-  BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system product vendor
+  BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system product vendor system_ext
   BOARD_EXT4_SHARE_DUP_BLOCKS := true
   BOARD_RECOVERYIMAGE_PARTITION_SIZE := 50331648
   # Metadata partition (applicable only for new launches)
@@ -138,7 +141,7 @@ AB_OTA_UPDATER := true
 # AB_OTA_PARTITIONS := xbl rpm tz hyp pmic modem abl boot keymaster cmnlib cmnlib64 system bluetooth
 # Subset A/B partitions for Android-only image update
   ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
-    AB_OTA_PARTITIONS ?= boot system vendor product vbmeta_system
+    AB_OTA_PARTITIONS ?= boot system vendor product vbmeta_system system_ext
   else
     AB_OTA_PARTITIONS ?= boot system
   endif
@@ -214,6 +217,7 @@ endif
 
 BOARD_VENDOR_KERNEL_MODULES := \
     $(KERNEL_MODULES_OUT)/audio_apr.ko \
+    $(KERNEL_MODULES_OUT)/pronto_wlan.ko \
     $(KERNEL_MODULES_OUT)/audio_q6_notifier.ko \
     $(KERNEL_MODULES_OUT)/audio_adsp_loader.ko \
     $(KERNEL_MODULES_OUT)/audio_q6.ko \
@@ -237,10 +241,6 @@ BOARD_VENDOR_KERNEL_MODULES := \
     $(KERNEL_MODULES_OUT)/audio_native.ko \
     $(KERNEL_MODULES_OUT)/audio_machine_sdm450.ko \
     $(KERNEL_MODULES_OUT)/audio_machine_ext_sdm450.ko
-
-ifneq ($(strip $(TARGET_KERNEL_VERSION)), 4.19)
-BOARD_VENDOR_KERNEL_MODULES += $(KERNEL_MODULES_OUT)/pronto_wlan.ko
-endif
 
 ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
      BOARD_KERNEL_CMDLINE := mem=1G console=ttyMSM0,115200,n8 androidboot.console=ttyMSM0 androidboot.hardware=qcom androidboot.memcg=true user_debug=30 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlycon=msm_hsl_uart,0x78B0000 vmalloc=300M androidboot.usbconfigfs=true cgroup.memory=nokmem,nosocket loop.max_part=7
@@ -270,6 +270,12 @@ TARGET_USES_QCOM_DISPLAY_BSP := true
 TARGET_USES_HWC2 := true
 TARGET_USES_GRALLOC1 := true
 TARGET_USES_COLOR_METADATA := true
+
+ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
+TARGET_USES_QTI_MAPPER_2_0 := true
+TARGET_USES_QTI_MAPPER_EXTENSIONS_1_1 := true
+TARGET_USES_GRALLOC4 := true
+endif
 
 #TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
 TARGET_INIT_VENDOR_LIB := libinit_msm
