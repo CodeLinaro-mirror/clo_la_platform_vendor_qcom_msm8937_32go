@@ -22,6 +22,8 @@ endif
 # Enable Dynamic partitions only for Q new launch devices and beyond.
 ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
   ENABLE_AB ?= true
+  # Enable virtual-ab by default
+  ENABLE_VIRTUAL_AB := true
   BOARD_DYNAMIC_PARTITION_ENABLE ?= true
   PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
   # Enable incremental FS feature
@@ -36,6 +38,7 @@ ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
   android.hardware.graphics.mapper@4.0-impl-qti-display
 else
   ENABLE_AB ?= false
+  ENABLE_VIRTUAL_AB := false
   BOARD_DYNAMIC_PARTITION_ENABLE ?= false
   $(call inherit-product, build/make/target/product/product_launched_with_p.mk)
 
@@ -72,6 +75,10 @@ endif
 
 # Enable AVB 2.0
 BOARD_AVB_ENABLE := true
+
+ifeq ($(ENABLE_VIRTUAL_AB), true)
+  $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+endif
 
 ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
 # Enable product partition
@@ -224,10 +231,6 @@ KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTAL
                      com.qti.dpmframework
 
 DEVICE_MANIFEST_FILE := device/qcom/msm8937_32go/manifest.xml
-ifeq ($(ENABLE_AB), true)
- DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_ab.xml
-endif
-
 ifeq ($(SHIPPING_API_LEVEL),29)
     DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_4.xml
 else
@@ -446,9 +449,9 @@ ifeq ($(ENABLE_AB),true)
 PRODUCT_PACKAGES += update_engine \
                    update_engine_client \
                    update_verifier \
-                   bootctrl.msm8937 \
-                   android.hardware.boot@1.0-impl \
-                   android.hardware.boot@1.0-service
+                   android.hardware.boot@1.1-impl-qti \
+                   android.hardware.boot@1.1-impl-qti.recovery \
+                   android.hardware.boot@1.1-service
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
 
