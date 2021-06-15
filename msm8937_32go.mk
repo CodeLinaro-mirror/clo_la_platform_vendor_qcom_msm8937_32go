@@ -15,13 +15,15 @@ endif
 ifeq ($(TARGET_KERNEL_VERSION), 4.9)
 SHIPPING_API_LEVEL := 28
 else
-SHIPPING_API_LEVEL := 29
+SHIPPING_API_LEVEL := 30
 endif
 
 #### Turning BOARD_DYNAMIC_PARTITION_ENABLE flag to TRUE will enable dynamic partition/super image creation.
 # Enable Dynamic partitions only for Q new launch devices and beyond.
 ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
   ENABLE_AB ?= true
+  # Enable virtual-ab by default
+  ENABLE_VIRTUAL_AB := true
   BOARD_DYNAMIC_PARTITION_ENABLE ?= true
   PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
   # Enable incremental FS feature
@@ -36,6 +38,7 @@ ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
   android.hardware.graphics.mapper@4.0-impl-qti-display
 else
   ENABLE_AB ?= false
+  ENABLE_VIRTUAL_AB := false
   BOARD_DYNAMIC_PARTITION_ENABLE ?= false
   $(call inherit-product, build/make/target/product/product_launched_with_p.mk)
 
@@ -72,6 +75,10 @@ endif
 
 # Enable AVB 2.0
 BOARD_AVB_ENABLE := true
+
+ifeq ($(ENABLE_VIRTUAL_AB), true)
+  $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+endif
 
 ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
 # Enable product partition
@@ -184,6 +191,8 @@ PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_profiles_8937.xml:$(T
 PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_codecs_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
 PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_codecs_performance_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml
 
+PRODUCT_PROPERTY_OVERRIDES += persist.vendor.camera.dual.isp.sync=0
+
 # video seccomp policy files
 PRODUCT_COPY_FILES += \
     device/qcom/msm8937_32go/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
@@ -224,11 +233,9 @@ KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTAL
                      com.qti.dpmframework
 
 DEVICE_MANIFEST_FILE := device/qcom/msm8937_32go/manifest.xml
-ifeq ($(ENABLE_AB), true)
- DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_ab.xml
-endif
-
-ifeq ($(SHIPPING_API_LEVEL),29)
+ifeq ($(strip $(SHIPPING_API_LEVEL)), 30)
+    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_5.xml
+else ifeq ($(strip $(SHIPPING_API_LEVEL)), 29)
     DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_4.xml
 else
     DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/manifest_target_level_3.xml
@@ -317,6 +324,14 @@ PRODUCT_PACKAGES += libSubSystemShutdown
 
 PRODUCT_PACKAGES += wcnss_service
 
+# SF properties
+ifeq ($(call math_gt,$(SHIPPING_API_LEVEL),29),true)
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.surface_flinger.force_hwc_copy_for_virtual_displays=true \
+    ro.surface_flinger.max_frame_buffer_acquired_buffers=3 \
+    ro.surface_flinger.max_virtual_display_dimension=4096
+endif
+
 # FBE support
 PRODUCT_COPY_FILES += \
     device/qcom/msm8937_32go/init.qti.qseecomd.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.qti.qseecomd.sh
@@ -367,9 +382,16 @@ PRODUCT_COPY_FILES += \
      device/qcom/msm8937_32go/powerhint.xml:system/etc/powerhint.xml
 
 #Healthd packages
-PRODUCT_PACKAGES += android.hardware.health@2.0-impl \
+ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
+  PRODUCT_PACKAGES += android.hardware.health@2.1-impl \
+                   android.hardware.health@2.1-service \
+                   android.hardware.health@2.1-impl.recovery \
+                   libhealthd.msm
+else
+  PRODUCT_PACKAGES += android.hardware.health@2.0-impl \
                    android.hardware.health@2.0-service \
                    libhealthd.msm
+endif
 
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 
@@ -418,13 +440,22 @@ PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-impl \
                     android.hardware.keymaster@3.0-service
 endif
 
-#Enable KEYMASTER 4.1 for Android R not for OTA's
-ENABLE_KM_4_1 := true
+#Enable KM 4.1 for 4.19 kernel version
+ifeq ($(TARGET_KERNEL_VERSION), 4.19)
+ENABLE_KM_4_1 :=true
+endif
+
+#Enable KM 4.0 for 4.9 kernel version
+ifeq ($(TARGET_KERNEL_VERSION), 4.9)
+ENABLE_KM_4_0 := true
+endif
 
 ifeq ($(ENABLE_KM_4_1), true)
-    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/keymaster.xml
+    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32/keymaster_km41.xml
+else ifeq ($(ENABLE_KM_4_0), true)
+    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32/keymaster_km4.xml
 else
-    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/keymaster_ota.xml
+    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32/keymaster_ota.xml
 endif
 
 #Enable Metadata Encryption V2 and Adoptable storage support only for kernel 4.19 based devices
@@ -446,9 +477,9 @@ ifeq ($(ENABLE_AB),true)
 PRODUCT_PACKAGES += update_engine \
                    update_engine_client \
                    update_verifier \
-                   bootctrl.msm8937 \
-                   android.hardware.boot@1.0-impl \
-                   android.hardware.boot@1.0-service
+                   android.hardware.boot@1.1-impl-qti \
+                   android.hardware.boot@1.1-impl-qti.recovery \
+                   android.hardware.boot@1.1-service
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
 
@@ -514,6 +545,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Enable telephpony ims feature
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
+
+
+ifeq ($(TARGET_KERNEL_VERSION),$(filter $(TARGET_KERNEL_VERSION),4.19))
+PRODUCT_PACKAGES += init.qti.dcvs.sh
+endif
 
 ###################################################################################
 # This is the End of target.mk file.
