@@ -46,15 +46,15 @@ else
       BOARD_SUPER_PARTITION_SIZE := 3003121664
     endif
   else
-    BOARD_SUPER_PARTITION_SIZE := 1503657984
+    BOARD_SUPER_PARTITION_SIZE := 2684354560
   endif
   BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
   ifeq ($(ENABLE_VIRTUAL_AB), true)
     BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 2143289344
   else
-    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 1499463680
+    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 2684350464
   endif
-  BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system product vendor system_ext
+  BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := vendor
   BOARD_EXT4_SHARE_DUP_BLOCKS := true
   BOARD_RECOVERYIMAGE_PARTITION_SIZE := 50331648
   # Metadata partition (applicable only for new launches)
@@ -83,6 +83,14 @@ BOARD_USES_GENERIC_AUDIO := true
 BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
 
 USE_CAMERA_STUB := false
+
+TARGET_BOARD_PLATFORM := msm8937
+
+#add suffix variable to uniquely identify the board
+TARGET_BOARD_SUFFIX := _32go
+
+# This value will be shown on fastboot menu
+TARGET_BOOTLOADER_BOARD_NAME := msm8937
 
 -include $(QCPATH)/common/msm8937_32go/BoardConfigVendor.mk
 TARGET_COMPILE_WITH_MSM_KERNEL := true
@@ -114,9 +122,6 @@ TARGET_CPU_SMP := true
 ARCH_ARM_HAVE_TLS_REGISTER := true
 
 TARGET_HARDWARE_3D := false
-TARGET_BOARD_PLATFORM := msm8937
-# This value will be shown on fastboot menu
-TARGET_BOOTLOADER_BOARD_NAME := msm8937
 
 BOARD_KERNEL_BASE        := 0x80000000
 BOARD_KERNEL_PAGESIZE    := 2048
@@ -147,7 +152,7 @@ AB_OTA_UPDATER := true
 # AB_OTA_PARTITIONS := xbl rpm tz hyp pmic modem abl boot keymaster cmnlib cmnlib64 system bluetooth
 # Subset A/B partitions for Android-only image update
   ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
-    AB_OTA_PARTITIONS ?= boot system vendor product vbmeta_system system_ext
+    AB_OTA_PARTITIONS ?= boot vendor
   else
     AB_OTA_PARTITIONS ?= boot system
   endif
@@ -210,7 +215,7 @@ BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_BOOTIMAGE_PARTITION_SIZE := 0x02000000
 ifeq ($(TARGET_KERNEL_VERSION), 4.19)
-  BOARD_USERDATAIMAGE_PARTITION_SIZE := 12884901888
+  BOARD_USERDATAIMAGE_PARTITION_SIZE := 12348030976
 else
   BOARD_USERDATAIMAGE_PARTITION_SIZE := 1971322880
 endif
@@ -294,17 +299,9 @@ TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
 #Add support for firmare upgrade on msm8937
 HAVE_SYNAPTICS_I2C_RMI4_FW_UPGRADE := true
 
-#add suffix variable to uniquely identify the board
-TARGET_BOARD_SUFFIX := _32go
-
 #Use dlmalloc instead of jemalloc for mallocs
 #MALLOC_IMPL := dlmalloc
 MALLOC_SVELTE := true
-
-#Enable HW based full disk encryption
-TARGET_HW_DISK_ENCRYPTION := true
-TARGET_HW_DISK_ENCRYPTION_PERF := true
-TARGET_CRYPTFS_HW_PATH := vendor/qcom/opensource/commonsys/cryptfs_hw
 
 #Enable SSC Feature
 TARGET_USES_SSC := true
@@ -381,6 +378,15 @@ EXCLUDE_SERIF_FONTS := true
 # This is the End of BoardConfig.mk file.
 # Now, Pickup other split Board.mk files:
 #################################################################################
--include vendor/qcom/defs/board-defs/legacy/*.mk
+# TODO: Relocate the system Board.mk files pickup into qssi lunch, once it is up.
+-include vendor/qcom/defs/board-defs/system/*.mk
+-include vendor/qcom/defs/board-defs/vendor/*.mk
 #################################################################################
-include device/qcom/sepolicy/SEPolicy.mk
+
+#################################################################################
+# This is the End of BoardConfig.mk file.
+# Now, Pickup other split Board.mk files:
+#################################################################################
+-include vendor/qcom/defs/board-defs/legacy/power-vendor-board.mk
+#################################################################################
+include device/qcom/sepolicy_vndr/SEPolicy.mk
