@@ -10,6 +10,10 @@ else
     $(warning "Unknown kernel")
 endif
 
+#Set Soc Property
+PRODUCT_PROPERTY_OVERRIDES += ro.soc.manufacturer=QTI
+PRODUCT_PROPERTY_OVERRIDES += ro.soc.model=QCM2150
+
 # Retain the earlier default behavior i.e. ota config (dynamic partition was disabled if not set explicitly), so set
 # SHIPPING_API_LEVEL to 28 if it was not set earlier (this is generally set earlier via build.sh per-target)
 ifeq ($(TARGET_KERNEL_VERSION), 4.9)
@@ -21,9 +25,9 @@ endif
 #### Turning BOARD_DYNAMIC_PARTITION_ENABLE flag to TRUE will enable dynamic partition/super image creation.
 # Enable Dynamic partitions only for Q new launch devices and beyond.
 ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
-  ENABLE_AB ?= true
+  ENABLE_AB ?= false
   # Enable virtual-ab by default
-  ENABLE_VIRTUAL_AB := true
+  ENABLE_VIRTUAL_AB := false
   BOARD_DYNAMIC_PARTITION_ENABLE ?= true
   PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
   # Enable incremental FS feature
@@ -52,6 +56,9 @@ else
   android.hardware.graphics.allocator@2.0-service \
   android.hardware.graphics.mapper@2.0-impl-2.1
 endif
+
+PRODUCT_PACKAGES += \
+  libstagefright_omx_ext.vendor
 
 ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -119,6 +126,24 @@ ifeq (true,$(call math_gt_or_eq,$(SHIPPING_API_LEVEL),29))
   PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := true
 endif
 
+PRODUCT_BUILD_SYSTEM_IMAGE := false
+PRODUCT_BUILD_SYSTEM_OTHER_IMAGE := false
+PRODUCT_BUILD_VENDOR_IMAGE := true
+PRODUCT_BUILD_PRODUCT_IMAGE := false
+PRODUCT_BUILD_SYSTEM_EXT_IMAGE := false
+PRODUCT_BUILD_ODM_IMAGE := false
+ifeq ($(ENABLE_AB), true)
+  PRODUCT_BUILD_CACHE_IMAGE := false
+else
+  PRODUCT_BUILD_CACHE_IMAGE := true
+endif
+PRODUCT_BUILD_RAMDISK_IMAGE := true
+PRODUCT_BUILD_USERDATA_IMAGE := true
+
+# Also, since we're going to skip building the system image, we also skip
+# building the OTA package. We'll build this at a later step.
+TARGET_SKIP_OTA_PACKAGE := true
+
 TARGET_USES_AOSP := false
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
@@ -168,28 +193,12 @@ TARGET_USES_MEDIA_EXTENSIONS := true
 
 # media_profiles and media_codecs xmls for msm8937
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
-PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_profiles_8937.xml:system/etc/media_profiles.xml \
-                      device/qcom/msm8937_32go/media/media_profiles_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml \
-                      device/qcom/msm8937_32go/media/media_profiles_8956.xml:system/etc/media_profiles_8956.xml \
-                      device/qcom/msm8937_32go/media/media_profiles_8956.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_8956.xml \
-                      device/qcom/msm8937_32go/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
-                      device/qcom/msm8937_32go/media/media_codecs_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_8937_v1.xml \
-                      device/qcom/msm8937_32go/media/media_codecs_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor.xml \
-                      device/qcom/msm8937_32go/media/media_codecs_8956.xml::$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_8956.xml \
-                      device/qcom/msm8937_32go/media/media_codecs_performance_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
-                      device/qcom/msm8937_32go/media/media_codecs_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor_audio.xml \
-                      device/qcom/common/media/media_profiles.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_V1_0.xml
+$(call inherit-product-if-exists, hardware/qcom/media/conf_files/msm8937_32go/config.mk)
 
-# Vendor property overrides
-  PRODUCT_PROPERTY_OVERRIDES += debug.stagefright.omx_default_rank=0
 endif
 
 # privapp-permissions whitelisting
   PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
-
-PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_profiles_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml
-PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_codecs_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
-PRODUCT_COPY_FILES += device/qcom/msm8937_32go/media/media_codecs_performance_8937.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml
 
 PRODUCT_PROPERTY_OVERRIDES += persist.vendor.camera.dual.isp.sync=0
 
@@ -197,10 +206,6 @@ PRODUCT_PROPERTY_OVERRIDES += persist.vendor.camera.dual.isp.sync=0
 PRODUCT_COPY_FILES += \
     device/qcom/msm8937_32go/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
     device/qcom/msm8937_32go/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
-
-PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.vidc.disable.split.mode=1 \
-    vendor.mediacodec.binder.size=4
 
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapminfree=6m \
@@ -213,7 +218,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapgrowthlimit=128m \
     dalvik.vm.heapsize=256m
 
-$(call inherit-product, device/qcom/common/common.mk)
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8937_32go/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
+
+$(call inherit-product, device/qcom/vendor-common/common.mk)
 PRODUCT_NAME := msm8937_32go
 PRODUCT_DEVICE := msm8937_32go
 
@@ -276,12 +284,12 @@ PRODUCT_PACKAGES += \
 
 # Feature definition files for msm8937
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:system/etc/permissions/android.hardware.sensor.accelerometer.xml \
-    frameworks/native/data/etc/android.hardware.sensor.compass.xml:system/etc/permissions/android.hardware.sensor.compass.xml \
-    frameworks/native/data/etc/android.hardware.sensor.light.xml:system/etc/permissions/android.hardware.sensor.light.xml \
-    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:system/etc/permissions/android.hardware.sensor.proximity.xml \
-    frameworks/native/data/etc/android.hardware.sensor.stepcounter.xml:system/etc/permissions/android.hardware.sensor.stepcounter.xml \
-    frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:system/etc/permissions/android.hardware.sensor.stepdetector.xml
+    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
+    frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.compass.xml \
+    frameworks/native/data/etc/android.hardware.sensor.light.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.xml \
+    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml \
+    frameworks/native/data/etc/android.hardware.sensor.stepcounter.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepcounter.xml \
+    frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepdetector.xml
 
 #Audio DLKM
 AUDIO_DLKM := audio_apr.ko
@@ -312,7 +320,7 @@ PRODUCT_PACKAGES += $(AUDIO_DLKM)
 
 # MIDI feature
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.midi.xml:system/etc/permissions/android.software.midi.xml
+    frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
 
 #fstab.qcom
 PRODUCT_PACKAGES += fstab.qcom
@@ -451,11 +459,11 @@ ENABLE_KM_4_0 := true
 endif
 
 ifeq ($(ENABLE_KM_4_1), true)
-    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32/keymaster_km41.xml
+    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/keymaster_km41.xml
 else ifeq ($(ENABLE_KM_4_0), true)
-    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32/keymaster_km4.xml
+    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/keymaster_km4.xml
 else
-    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32/keymaster_ota.xml
+    DEVICE_MANIFEST_FILE += device/qcom/msm8937_32go/keymaster_ota.xml
 endif
 
 #Enable Metadata Encryption V2 and Adoptable storage support only for kernel 4.19 based devices
@@ -469,7 +477,6 @@ endif
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/system/vendor/lib/libril-qc-qmi-1.so
 PRODUCT_PROPERTY_OVERRIDES += vendor.rild.libpath=/system/vendor/lib/libril-qc-qmi-1.so
 
-PRODUCT_PROPERTY_OVERRIDES += persist.radio.multisim.config=ssss
 PRODUCT_PROPERTY_OVERRIDES += ro.config.ringtone=Ring_Synth_04.ogg
 
 ifeq ($(ENABLE_AB),true)
@@ -555,5 +562,12 @@ endif
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
 ###################################################################################
-$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/*.mk)
+# TODO: Relocate the system product.mk files pickup into qssi lunch, once it is up.
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/system/*.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/*.mk)
+###################################################################################
+
+###################################################################################
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/power-vendor-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/telephony-vendor-product.mk)
 ###################################################################################
