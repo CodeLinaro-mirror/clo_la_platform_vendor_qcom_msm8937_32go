@@ -215,13 +215,13 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapminfree=6m \
     dalvik.vm.heapstartsize=8m \
-    dalvik.vm.heaptargetutilization=0.75 \
-    dalvik.vm.heapmaxfree=8m \
+    dalvik.vm.heaptargetutilization=0.85 \
+    dalvik.vm.heapmaxfree=4m \
 
 # Override heap growth limit and heapsize based on display density on device
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapgrowthlimit=128m \
-    dalvik.vm.heapsize=256m
+    dalvik.vm.heapsize=128m
 
 PRODUCT_COPY_FILES += \
     device/qcom/msm8937_32go/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
