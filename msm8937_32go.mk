@@ -80,6 +80,8 @@ PRODUCT_PACKAGES += android.hardware.fastboot@1.0-impl-mock
   endif
 endif
 
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --set_hashtree_disabled_flag
+
 # Enable AVB 2.0
 BOARD_AVB_ENABLE := true
 
@@ -152,6 +154,9 @@ TARGET_SYSTEM_PROP := device/qcom/msm8937_32go/system.prop
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
 WLAN_TARGET_HAS_LOW_RAM := true
+
+#1G ddr iot project variant flag
+TARGET_1G_DDR_RAM := true
 
 #For targets which donot support vulkan
 TARGET_NOT_SUPPORT_VULKAN :=true
@@ -319,8 +324,10 @@ AUDIO_DLKM += audio_machine_ext_sdm450.ko
 PRODUCT_PACKAGES += $(AUDIO_DLKM)
 
 # MIDI feature
+ifneq ($(TARGET_1G_DDR_RAM), true)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
+endif
 
 #fstab.qcom
 PRODUCT_PACKAGES += fstab.qcom
