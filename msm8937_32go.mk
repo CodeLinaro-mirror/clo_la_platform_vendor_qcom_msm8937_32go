@@ -157,6 +157,8 @@ WLAN_TARGET_HAS_LOW_RAM := true
 
 #1G ddr iot project variant flag
 TARGET_1G_DDR_RAM := true
+WIDEVINE_ENABLE := false
+ENABLE_WIDEVINE_DRM := false
 
 #For targets which donot support vulkan
 TARGET_NOT_SUPPORT_VULKAN :=true
