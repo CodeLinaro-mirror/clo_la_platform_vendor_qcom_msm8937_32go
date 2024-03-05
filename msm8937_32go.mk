@@ -429,8 +429,14 @@ endif
 PRODUCT_PACKAGES += camera.device@3.2-impl
 PRODUCT_PACKAGES += camera.device@1.0-impl
 PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-impl
+
+ifeq ($(TARGET_HAS_LOW_RAM), true)
+  PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service-lazy
+  PRODUCT_PROPERTY_OVERRIDES += ro.camera.enableLazyHal=true
+else
 # Enable binderized camera HAL
-PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service
+  PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service
+endif
 
 PRODUCT_PACKAGES += \
     vendor.display.color@1.0-service \
